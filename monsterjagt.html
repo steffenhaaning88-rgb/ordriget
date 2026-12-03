@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsterjagt: Dansk og Engelsk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: venlig, lidt uhyggelig-sød eventyrnat for børn
+   IDEA: et brætspil-vindue til en måneoplyst skov, hvor helte kæmper med rigtige svar
+   PICTURE: kampscenen med helt og monster, store tegnede figurer
+   COLOUR and TYPE: dyb skovnat, månecreme, græskar-orange; Fredoka + Nunito
+   LAYOUT: én kolonne, scene øverst, spørgsmål og store svarknapper under */
+:root{color-scheme:dark;--bg:#0d2622;--bg2:#143832;--card:#1b463e;--ink:#fbf3dc;--soft:#b9d3c8;--moon:#f6e7b0;--pump:#ff7a2f;--pink:#ff5fa2;--good:#7fe08a;--bad:#ff6b6b;--line:#2c5e54}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(26px,5vw,38px);flex:1;text-wrap:balance}
+header h1 span{color:var(--pump)}
+.ib{min-height:44px;padding:8px 14px;border-radius:14px;background:var(--bg2);border:2px solid var(--line);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.ib svg{width:20px;height:20px}
+.hide{display:none!important}
+.lead{color:var(--soft);margin:6px 0 18px;font-size:17px}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.crumbs span{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.pick{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s;min-height:120px}
+.pick:hover{transform:translateY(-3px);border-color:var(--moon)}
+.pick h3{font-size:26px}.pick p{margin:0;color:var(--soft);font-size:15px}
+.pick .art{height:120px;display:grid;place-items:center}.pick .art svg{height:120px;width:auto}
+.pick .best{font-size:14px;color:var(--moon);font-weight:800}
+.sky{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(#0b1f2e,#163c47 70%);border:3px solid var(--line);aspect-ratio:16/8;min-height:230px}
+.sky .moon{position:absolute;right:8%;top:10%;width:13%;aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 40px #f6e7b088}
+.sky .hills{position:absolute;inset:auto 0 0 0;height:45%}
+.fighter{position:absolute;bottom:10%;width:30%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fighter svg{width:100%;height:auto;max-height:190px;filter:drop-shadow(0 8px 0 #0004)}
+#hero{left:6%}#mon{right:6%}
+.bar{width:90%;height:14px;border-radius:9px;background:#0007;border:2px solid #0006;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .35s}
+#mon .bar i{background:var(--pump)}
+.tag{font:600 15px Fredoka,sans-serif;background:#0008;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.hearts{display:flex;gap:2px}.hearts svg{width:20px;height:20px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.hud .stage{font:600 18px Fredoka,sans-serif}
+.spec{display:flex;align-items:center;gap:10px}
+.spec .meter{width:90px;height:12px;border-radius:9px;background:var(--bg2);border:2px solid var(--line);overflow:hidden}
+.spec .meter i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.spec button{background:var(--pink);color:#2a0a18;font-weight:800;border-radius:14px;padding:8px 14px;min-height:44px}
+.spec button:disabled{opacity:.4;cursor:not-allowed}
+.qcard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px}
+.qrow{display:flex;gap:12px;align-items:flex-start}
+.qrow h2{flex:1;font-size:clamp(22px,4vw,30px);text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{background:var(--moon);color:#1d2b26;border-radius:16px;min-height:62px;padding:10px 14px;font:600 clamp(17px,3vw,22px) Fredoka,sans-serif;box-shadow:0 5px 0 #b8a66a;transition:transform .1s}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #b8a66a}
+.opt.ok{background:var(--good);box-shadow:0 5px 0 #3f9a4a}
+.opt.no{background:var(--bad);box-shadow:0 5px 0 #a83a3a;color:#fff}
+.opt.gone{visibility:hidden}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg2);font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb p{margin:0;flex:1 1 220px}.fb small{display:block;color:var(--soft);font-weight:500;font-size:15px}
+.go{background:var(--pump);color:#2b1000;font:700 19px Fredoka,sans-serif;border-radius:16px;padding:10px 22px;min-height:50px;box-shadow:0 5px 0 #b24f17}
+.end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
+.end h2{font-size:clamp(32px,6vw,48px)}
+.stars{display:flex;gap:8px}.stars svg{width:64px;height:64px}
+.end .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hit{animation:hit .45s}
+.lunge{animation:lunge .45s}
+.rlunge{animation:rlunge .45s}
+.boom{position:absolute;font:700 34px Fredoka,sans-serif;color:var(--moon);text-shadow:0 3px 0 #0008;pointer-events:none;animation:rise .9s forwards}
+@keyframes hit{0%,100%{transform:none}25%{transform:translateX(10px) rotate(4deg);filter:brightness(2)}60%{transform:translateX(-6px)}}
+@keyframes lunge{50%{transform:translateX(40%)}}
+@keyframes rlunge{50%{transform:translateX(-40%)}}
+@keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-60px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.fighter svg{animation:bob 2.4s ease-in-out infinite}
+#mon svg{animation-delay:-1.2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.sky{aspect-ratio:auto;height:250px}.fighter{width:40%}.opts{gap:9px}.opt{min-height:56px}.pick .art{height:90px}.pick .art svg{height:90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Monster<span>jagt</span></h1>
+  <button class="ib hide" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Tilbage</button>
+  <button class="ib" id="snd" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8c2 2 2 6 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Lyd til</span></button>
+</header>
+
+<section id="s-subject">
+  <p class="lead">Monstrene er kommet ud af skoven! Kun den, der kan sine ord, kan jage dem væk. Hvad vil du øve?</p>
+  <div class="grid" id="subjects"></div>
+</section>
+
+<section id="s-grade" class="hide">
+  <div class="crumbs" id="cr1"></div>
+  <h2 class="f" style="font-size:30px">Vælg klassetrin</h2>
+  <p class="lead">Jo højere klasse, jo sværere opgaver og jo stærkere monstre.</p>
+  <div class="grid" id="grades"></div>
+</section>
+
+<section id="s-hero" class="hide">
+  <div class="crumbs" id="cr2"></div>
+  <h2 class="f" style="font-size:30px">Vælg din helt</h2>
+  <p class="lead">Hver helt har en særlig kraft. Den lades op, når du svarer rigtigt tre gange.</p>
+  <div class="grid" id="heroes"></div>
+</section>
+
+<section id="s-battle" class="hide">
+  <div class="sky" id="sky">
+    <div class="moon"></div>
+    <svg class="hills" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 60 Q60 20 120 50 T240 40 T400 45 V100 H0z" fill="#10302b"/><path d="M0 80 Q90 55 180 75 T400 70 V100 H0z" fill="#0b221e"/><g fill="#0a1d1a"><path d="M30 62 l10 -30 l10 30z"/><path d="M48 58 l8 -24 l8 24z"/><path d="M330 50 l12 -34 l12 34z"/><path d="M352 54 l9 -26 l9 26z"/></g></svg>
+    <div class="fighter" id="hero"><div class="tag" id="hname"></div><div class="hearts" id="hearts"></div><div id="hsvg"></div></div>
+    <div class="fighter" id="mon"><div class="tag" id="mname"></div><div class="bar"><i id="mhp"></i></div><div id="msvg"></div></div>
+  </div>
+  <div class="hud">
+    <div class="stage" id="stage"></div>
+    <div class="spec"><span id="spname" style="font-weight:800;font-size:15px"></span><div class="meter"><i id="spm"></i></div><button type="button" id="spbtn" disabled>Brug</button></div>
+  </div>
+  <div class="qcard">
+    <div class="qrow"><h2 id="q"></h2><button class="ib" type="button" id="read" title="Læs op"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8c2 2 2 6 0 8M18.5 5.5c3.5 3.5 3.5 9.5 0 13" stroke="currentColor" stroke-width="2" fill="none"/></svg>Læs op</button></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb hide" id="fb"><p id="fbt"></p><button class="go" type="button" id="next">Videre</button></div>
+  </div>
+</section>
+
+<section id="s-end" class="hide">
+  <div class="end">
+    <div id="endart"></div>
+    <h2 id="endh"></h2>
+    <div class="stars" id="stars"></div>
+    <p class="lead" id="endp" style="margin:0"></p>
+    <div class="row"><button class="go" type="button" id="again">Spil igen</button><button class="ib" type="button" id="menu">Vælg nyt fag</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heart=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${on?'#ff5f7e':'#0006'}" stroke="#0007" stroke-width="1.5"/></svg>`;
+const star=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="${on?'#f6e7b0':'#ffffff22'}" stroke="#0006"/></svg>`;
+
+/* ---------- Figurer ---------- */
+const ART={
+demon:`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="124" rx="34" ry="5" fill="#0005"/><path d="M22 60 Q4 40 8 70 Q14 66 22 74z M98 60 Q116 40 112 70 Q106 66 98 74z" fill="#7a1530"/><path d="M90 100 q24 0 20 -22 l-6 4 l2 -10 l8 2" fill="none" stroke="#c42a4b" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="30" ry="30" fill="#e0405f"/><ellipse cx="60" cy="96" rx="18" ry="16" fill="#f07a8f"/><circle cx="60" cy="50" r="30" fill="#e0405f"/><path d="M38 30 Q30 8 42 14 L46 28z M82 30 Q90 8 78 14 L74 28z" fill="#fbe3b0"/><ellipse cx="48" cy="50" rx="8" ry="10" fill="#fff"/><ellipse cx="72" cy="50" rx="8" ry="10" fill="#fff"/><circle cx="50" cy="52" r="5" fill="#2a0a18"/><circle cx="74" cy="52" r="5" fill="#2a0a18"/><circle cx="52" cy="50" r="1.6" fill="#fff"/><circle cx="76" cy="50" r="1.6" fill="#fff"/><path d="M50 66 Q60 74 70 66" stroke="#2a0a18" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 68 l2 4 l2 -4z" fill="#fff"/><circle cx="40" cy="62" r="4" fill="#ff8aa0"/><circle cx="80" cy="62" r="4" fill="#ff8aa0"/></svg>`,
+witch:`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="124" rx="34" ry="5" fill="#0005"/><path d="M10 112 L104 78" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M104 78 l14 -10 l-4 18 z" fill="#d9a441"/><path d="M34 120 Q36 76 60 72 Q84 76 86 120z" fill="#3c7a5a"/><path d="M50 82 h20 l-4 10 h-12z" fill="#f6e7b0"/><path d="M34 56 Q30 90 40 96 L44 60z M86 56 Q90 90 80 96 L76 60z" fill="#ff7a2f"/><circle cx="60" cy="58" r="24" fill="#ffd2b0"/><ellipse cx="51" cy="58" rx="4.5" ry="6" fill="#1d2b26"/><ellipse cx="69" cy="58" rx="4.5" ry="6" fill="#1d2b26"/><circle cx="52.5" cy="56" r="1.5" fill="#fff"/><circle cx="70.5" cy="56" r="1.5" fill="#fff"/><path d="M53 69 Q60 75 67 69" stroke="#a0453a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="44" cy="66" r="4" fill="#ff9e9e"/><circle cx="76" cy="66" r="4" fill="#ff9e9e"/><ellipse cx="60" cy="40" rx="40" ry="8" fill="#2b2140"/><path d="M38 40 L58 2 Q64 -2 66 6 L82 40z" fill="#2b2140"/><path d="M40 36 h40 v6 h-40z" fill="#ff5fa2"/><path d="M62 14 l2 4 4 1 -4 1 -2 4 -2 -4 -4 -1 4 -1z" fill="#f6e7b0"/></svg>`,
+wolf:`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="124" rx="34" ry="5" fill="#0005"/><path d="M92 104 q22 -6 18 -30 q-8 12 -20 14" fill="#8b97a6"/><ellipse cx="60" cy="96" rx="30" ry="26" fill="#8b97a6"/><ellipse cx="60" cy="102" rx="16" ry="16" fill="#d9dee6"/><path d="M28 40 L34 8 L52 30z M92 40 L86 8 L68 30z" fill="#6c7786"/><path d="M33 34 L36 16 L46 30z M87 34 L84 16 L74 30z" fill="#ffb3c6"/><circle cx="60" cy="52" r="32" fill="#8b97a6"/><path d="M28 56 l-6 6 8 0 -4 6 10 -4z M92 56 l6 6 -8 0 4 6 -10 -4z" fill="#8b97a6"/><ellipse cx="60" cy="66" rx="16" ry="12" fill="#d9dee6"/><ellipse cx="60" cy="60" rx="6" ry="4.5" fill="#1d2b26"/><ellipse cx="46" cy="48" rx="6" ry="7" fill="#f6e7b0"/><ellipse cx="74" cy="48" rx="6" ry="7" fill="#f6e7b0"/><circle cx="47" cy="50" r="3.5" fill="#1d2b26"/><circle cx="75" cy="50" r="3.5" fill="#1d2b26"/><path d="M52 70 Q60 76 68 70" stroke="#1d2b26" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M56 71 l1.5 4 1.5 -3z M62 71 l1.5 3 1.5 -4z" fill="#fff"/></svg>`,
+slime:`<svg viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="42" ry="5" fill="#0005"/><path d="M14 100 Q10 40 60 30 Q110 40 106 100z" fill="#6fd36f"/><path d="M24 60 Q34 40 54 38" stroke="#b6f5a8" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="46" cy="68" r="9" fill="#fff"/><circle cx="74" cy="68" r="9" fill="#fff"/><circle cx="44" cy="70" r="5" fill="#1d2b26"/><circle cx="72" cy="70" r="5" fill="#1d2b26"/><path d="M48 86 Q60 80 72 86" stroke="#1d2b26" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+bat:`<svg viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="26" ry="4" fill="#0004"/><path d="M50 50 Q30 20 4 36 Q14 42 12 54 Q22 48 28 60 Q36 52 48 62z M70 50 Q90 20 116 36 Q106 42 108 54 Q98 48 92 60 Q84 52 72 62z" fill="#4b3a6b"/><ellipse cx="60" cy="58" rx="20" ry="22" fill="#5e4a86"/><path d="M44 42 l2 -14 10 10z M76 42 l-2 -14 -10 10z" fill="#5e4a86"/><circle cx="52" cy="54" r="6" fill="#ffd34d"/><circle cx="68" cy="54" r="6" fill="#ffd34d"/><circle cx="52" cy="55" r="3" fill="#1d2b26"/><circle cx="68" cy="55" r="3" fill="#1d2b26"/><path d="M54 68 l2 5 2 -4 2 4 2 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>`,
+skel:`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="124" rx="28" ry="5" fill="#0005"/><g stroke="#e9e4d4" stroke-width="7" stroke-linecap="round"><path d="M60 64 V100"/><path d="M42 74 H78"/><path d="M46 84 H74"/><path d="M60 100 L48 120 M60 100 L72 120"/><path d="M42 74 L30 94 M78 74 L92 60"/></g><path d="M92 60 l6 -26" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="40" r="24" fill="#f3efe2"/><rect x="48" y="54" width="24" height="12" rx="4" fill="#f3efe2"/><ellipse cx="51" cy="40" rx="7" ry="8" fill="#1d2b26"/><ellipse cx="69" cy="40" rx="7" ry="8" fill="#1d2b26"/><circle cx="52" cy="40" r="2.4" fill="#7fe08a"/><circle cx="70" cy="40" r="2.4" fill="#7fe08a"/><path d="M53 58 v6 M60 58 v6 M67 58 v6" stroke="#1d2b26" stroke-width="2"/></svg>`,
+troll:`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="124" rx="40" ry="5" fill="#0005"/><ellipse cx="60" cy="92" rx="38" ry="32" fill="#7a8c4a"/><ellipse cx="60" cy="100" rx="22" ry="18" fill="#a3b46b"/><circle cx="60" cy="46" r="30" fill="#7a8c4a"/><path d="M30 40 l-14 -8 12 18z M90 40 l14 -8 -12 18z" fill="#7a8c4a"/><path d="M44 10 q16 -10 32 0" stroke="#5a3a1a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="54" rx="10" ry="8" fill="#93a85a"/><circle cx="47" cy="40" r="6" fill="#fff"/><circle cx="73" cy="40" r="6" fill="#fff"/><circle cx="48" cy="41" r="3" fill="#1d2b26"/><circle cx="72" cy="41" r="3" fill="#1d2b26"/><path d="M44 66 Q60 76 76 66" stroke="#1d2b26" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 66 l3 -7 3 8z M66 67 l3 -8 3 7z" fill="#fff"/></svg>`,
+dragon:`<svg viewBox="0 0 140 130"><ellipse cx="70" cy="124" rx="48" ry="6" fill="#0005"/><path d="M40 70 Q10 30 4 60 Q20 58 22 76z M100 70 Q130 30 136 60 Q120 58 118 76z" fill="#2a6b78"/><path d="M104 108 q30 4 30 -18 l-8 6" stroke="#2f8a96" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="94" rx="36" ry="30" fill="#2f8a96"/><ellipse cx="70" cy="100" rx="20" ry="20" fill="#f6e7b0"/><path d="M58 92 h24 M56 102 h28 M58 112 h24" stroke="#d6c58a" stroke-width="2"/><circle cx="70" cy="46" r="30" fill="#2f8a96"/><path d="M48 24 l-6 -20 16 14z M92 24 l6 -20 -16 14z" fill="#f6e7b0"/><ellipse cx="70" cy="60" rx="18" ry="12" fill="#3ea3ae"/><circle cx="64" cy="60" r="2" fill="#0d2622"/><circle cx="76" cy="60" r="2" fill="#0d2622"/><ellipse cx="57" cy="42" rx="7" ry="8" fill="#fff"/><ellipse cx="83" cy="42" rx="7" ry="8" fill="#fff"/><ellipse cx="58" cy="43" rx="3" ry="5" fill="#ff7a2f"/><ellipse cx="82" cy="43" rx="3" ry="5" fill="#ff7a2f"/><path d="M60 70 Q70 74 80 70" stroke="#0d2622" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+book:`<svg viewBox="0 0 120 110"><path d="M10 20 Q35 10 60 22 V96 Q35 84 10 94z" fill="#ff7a2f"/><path d="M110 20 Q85 10 60 22 V96 Q85 84 110 94z" fill="#ff9a5c"/><path d="M20 36 q16 -4 32 2 M20 50 q16 -4 32 2 M20 64 q16 -4 32 2" stroke="#fff6" stroke-width="3" fill="none"/><text x="85" y="68" font-family="Fredoka" font-size="30" text-anchor="middle" fill="#2b1000">Æ</text></svg>`,
+flag:`<svg viewBox="0 0 120 110"><rect x="10" y="20" width="100" height="70" rx="8" fill="#1f4aa8"/><path d="M10 20 L110 90 M110 20 L10 90" stroke="#fff" stroke-width="14"/><path d="M10 20 L110 90 M110 20 L10 90" stroke="#d0283c" stroke-width="5"/><path d="M60 20 V90 M10 55 H110" stroke="#fff" stroke-width="20"/><path d="M60 20 V90 M10 55 H110" stroke="#d0283c" stroke-width="11"/></svg>`
+};
+const HEROES={
+ demon:{n:'Dæmonen Dimse',d:'Lille, rød og hurtig. Kraft: Ildkugle, der giver monsteret 2 ekstra skade med det samme.',sp:'Ildkugle'},
+ witch:{n:'Heksen Hilde',d:'Flyver på kost og brygger trylledrikke. Kraft: Trylledrik, der giver dig 2 hjerter tilbage.',sp:'Trylledrik'},
+ wolf:{n:'Varulven Vilde',d:'Kan snuse sig frem til svaret. Kraft: Snusenæse, der fjerner to forkerte svar.',sp:'Snusenæse'}
+};
+const MONSTERS=[['slime','Slimklatten',2],['bat','Flagermusen Flaks',3],['skel','Skelettet Knogle',3],['troll','Trolden Brumme',4],['dragon','Skyggedragen',5]];
+
+/* ---------- Opgaver ---------- */
+// format: "spørgsmål|rigtigt svar|forkert;forkert;forkert|lille forklaring"
+const P=s=>s.trim().split('\n').map(l=>{const[q,a,w,t]=l.split('|');return{q,a,w:w.split(';'),t:t||''}});
+const NR='Efter at, kan, vil, skal og må skriver man uden -r.';
+const DA=[
+P(`Hvilket ord rimer på "hus"?|mus|bil;sol;kat|Hus og mus lyder ens til sidst.
+Hvilket ord rimer på "kat"?|hat|hund;bog;sko|Kat og hat ender begge på -at.
+Hvilket ord rimer på "sol"?|stol|bil;træ;fisk|Sol og stol ender på -ol.
+Hvilket ord rimer på "bil"?|pil|bus;hest;sko|Bil og pil ender på -il.
+Hvilket ord rimer på "ko"?|sko|hund;mus;bord|Ko og sko ender på -o.
+Hvilket ord rimer på "fisk"?|disk|hav;båd;sol|Fisk og disk ender på -isk.
+Hvilket bogstav er en vokal?|a|b;k;t|Vokalerne er a, e, i, o, u, y, æ, ø og å.
+Hvilket bogstav er en vokal?|e|s;m;d|Vokalerne er a, e, i, o, u, y, æ, ø og å.
+Hvilket bogstav er en vokal?|ø|r;n;p|Vokalerne er a, e, i, o, u, y, æ, ø og å.
+Hvilket bogstav er en vokal?|å|l;g;f|Vokalerne er a, e, i, o, u, y, æ, ø og å.
+Hvilket ord skal skrives med stort bogstav?|Emma|hund;bord;kage|Navne på personer skrives med stort.
+Hvilket ord skal skrives med stort bogstav?|Danmark|skole;træ;mælk|Navne på lande skrives med stort.
+Hvad skal der stå til sidst? "Hvor bor du"|?|.;,;:|Et spørgsmål slutter med spørgsmålstegn.
+Hvad skal der stå til sidst? "Jeg har en kat"|.|?;,;:|En almindelig sætning slutter med punktum.
+Hvilket ord er en ting?|bord|løbe;glad;hurtig|Et bord er en ting. Ting kaldes navneord.
+Hvilket ord er en ting?|bold|hoppe;sjov;rød|En bold er en ting. Ting kaldes navneord.
+Hvilket ord er noget, man gør?|hoppe|stol;blå;æble|At hoppe er noget, man gør. Det kaldes et udsagnsord.
+Hvilket ord er noget, man gør?|synge|sko;stor;sol|At synge er noget, man gør. Det kaldes et udsagnsord.
+Hvilket bogstav kommer efter B?|C|D;A;E|Alfabetet: A, B, C, D ...
+Hvilket bogstav kommer efter M?|N|L;O;P|... L, M, N, O ...
+Hvilket bogstav kommer før G?|F|H;E;D|... E, F, G, H ...
+Hvor mange stavelser er der i "banan"?|2|1;3;4|Klap det: ba-nan.
+Hvor mange stavelser er der i "elefant"?|3|2;4;1|Klap det: e-le-fant.
+Hvor mange stavelser er der i "kat"?|1|2;3;4|Kat er kun ét klap.
+Hvilket ord er stavet rigtigt?|skole|skolle;sgole;skol|Det staves s-k-o-l-e.
+Hvilket ord er stavet rigtigt?|hund|hunn;hundt;hun|Det staves h-u-n-d. D'et siger man næsten ikke.
+Hvilket ord er stavet rigtigt?|mor|moor;mår;morr|Det staves m-o-r.
+En bil, to ...|biler|bils;bilene;bil|Én bil, flere biler.
+En hund, to ...|hunde|hunds;hunder;hund|Én hund, flere hunde.
+Hvilket ord starter med samme lyd som "sol"?|sko|bil;kat;mor|Sol og sko starter begge med s.`),
+P(`Hvilket ord er et tillægsord (beskriver noget)?|stor|løbe;hus;og|Tillægsord fortæller, hvordan noget er.
+Hvilket ord er et tillægsord (beskriver noget)?|glad|spise;bil;under|Tillægsord fortæller, hvordan noget er.
+Hvilket ord er et udsagnsord?|spiser|bord;grøn;under|Udsagnsord er noget, man gør.
+Hvilket ord er et navneord?|skov|synge;sød;hurtigt|Man kan sige "en skov", så det er et navneord.
+Find udsagnsordet: "Hunden løber i parken."|løber|Hunden;i;parken|Løber er det, hunden gør.
+Find navneordet: "Den lille pige synger."|pige|lille;synger;Den|Man kan sige "en pige".
+Find tillægsordet: "Jeg har en rød cykel."|rød|har;cykel;Jeg|Rød beskriver cyklen.
+Hvad skal der stå? "___ hus"|et|en|Det hedder et hus.
+Hvad skal der stå? "___ bil"|en|et|Det hedder en bil.
+Hvad skal der stå? "___ æble"|et|en|Det hedder et æble.
+Hvad skal der stå? "___ blyant"|en|et|Det hedder en blyant.
+Hvad skal der stå? "___ bord"|et|en|Det hedder et bord.
+En mus, mange ...|mus|muser;musse;muse|Mus hedder det samme i flertal.
+Et barn, to ...|børn|barner;barne;barns|Ét barn, flere børn.
+En bog, to ...|bøger|boger;bogs;boge|Én bog, flere bøger.
+En fod, to ...|fødder|foder;føder;fods|Én fod, to fødder.
+En mand, to ...|mænd|manner;mænder;mands|Én mand, flere mænd.
+Hvad hedder "en kat" i bestemt form?|katten|katen;kate;kattet|En kat bliver til katten.
+Hvad hedder "et hus" i bestemt form?|huset|husen;husset;huse|Et hus bliver til huset.
+Hvad hedder "en dreng" i bestemt form?|drengen|drenget;drengene;drenge|En dreng bliver til drengen.
+I dag leger jeg. I går ___ jeg.|legede|leger;legte;lege|Leger bliver til legede i datid.
+I dag spiser jeg. I går ___ jeg.|spiste|spisede;spiser;spist|Spiser bliver til spiste i datid.
+I dag løber jeg. I går ___ jeg.|løb|løbte;løbede;løber|Løber bliver til løb i datid.
+I dag synger jeg. I går ___ jeg.|sang|syngede;sunget;synger|Synger bliver til sang i datid.
+I dag går jeg. I går ___ jeg.|gik|gåede;gået;går|Går bliver til gik i datid.
+Hvilken sætning er skrevet rigtigt?|Jeg bor i Odense.|jeg bor i odense.;Jeg bor i odense.;jeg bor i Odense.|Stort bogstav i starten af sætningen og i bynavne.
+Hvilket ord er stavet rigtigt?|hvem|vem;hvemm;vhem|Hv-ordene starter med hv: hvem, hvad, hvor.
+Hvilket ord er stavet rigtigt?|cykel|sykel;cykkel;cyckel|Det staves c-y-k-e-l.
+Hvilket ord er stavet rigtigt?|pige|pie;pikke;pigge|Det staves p-i-g-e.
+Hvilket ord er det modsatte af "varm"?|kold|våd;høj;stor|Varm og kold er modsætninger.`),
+P(`Jeg vil gerne ___ dansk.|lære|lærer|${NR}
+Hun ___ engelsk i skolen.|lærer|lære|Her er det nutid, så der skal -r på.
+Vi skal ___ fodbold.|spille|spiller|${NR}
+Han ___ på guitar hver dag.|spiller|spille|Her er det nutid, så der skal -r på.
+Det er sjovt at ___.|løbe|løber|${NR}
+Min bror ___ meget hurtigt.|løber|løbe|Her er det nutid, så der skal -r på.
+Kan du ___ mig?|høre|hører|${NR}
+Stor, større, ...|størst|storest;størrest;mest stor|Stor, større, størst.
+God, ..., bedst|bedre|godere;gode;bedste|God, bedre, bedst.
+Lille, mindre, ...|mindst|lillest;mindrest;mest lille|Lille, mindre, mindst.
+Gammel, ..., ældst|ældre|gamlere;gammelere;ældste|Gammel, ældre, ældst.
+Mange, flere, ...|flest|mangest;flerest;mest|Mange, flere, flest.
+Et ___ hus (grøn)|grønt|grøn;grønne;grønnt|Ved et-ord får tillægsordet ofte et -t.
+De ___ biler (rød)|røde|rød;rødt;rødde|I flertal får tillægsordet et -e.
+En ___ hund (sød)|sød|sødt;søde;sødd|Ved en-ord bruges grundformen.
+Et ___ æble (stor)|stort|stor;store;storre|Ved et-ord får tillægsordet ofte et -t.
+Det er ___ bog. (den er min)|min|mit;mine;mig|En bog: min bog.
+Det er ___ hus. (det er mit)|mit|min;mine;mig|Et hus: mit hus.
+Jeg kan se ___ derovre.|dem|de|Prøv med "ham": Jeg kan se ham. Så hedder det dem.
+___ kommer på besøg i morgen.|De|Dem|Prøv med "han": Han kommer. Så hedder det de.
+Katten ___ i sofaen og sover.|ligger|lægger|Ligge = være ned. Lægge = placere noget.
+Jeg ___ bogen på bordet.|lægger|ligger|Lægge = placere noget. Ligge = være ned.
+Har du ___ søskende?|nogen|nogle|I spørgsmål bruger man ofte nogen.
+Jeg har ___ gode venner.|nogle|nogen|Nogle betyder et antal (flere end én).
+Hvilket ord er et sammensat ord?|fodbold|bold;sparke;hurtig|Fod + bold = fodbold.
+Hvilket ord er et sammensat ord?|regnjakke|jakke;regne;våd|Regn + jakke = regnjakke.
+Hvilket ord er et forholdsord?|under|glad;spise;hus|Forholdsord fortæller, hvor noget er: under, på, i.
+Hvilket ord er et stedord?|hun|hus;hoppe;høj|Stedord står i stedet for et navn: jeg, du, han, hun.
+Hvilket ord er et bindeord?|og|op;ost;ond|Bindeord binder ord og sætninger sammen: og, men, fordi.
+Hvilket ord er et biord?|ikke|bil;blå;bage|Ikke, aldrig, altid og ofte er biord.`),
+P(`Find grundleddet: "Om morgenen spiser drengen havregryn."|drengen|spiser;havregryn;Om morgenen|Spørg: Hvem spiser? Drengen.
+Find grundleddet: "I går fandt Mikkel en hundehvalp."|Mikkel|I går;fandt;en hundehvalp|Spørg: Hvem fandt? Mikkel.
+Find udsagnsleddet: "Min søster har læst bogen."|har læst|Min søster;bogen;har|Udsagnsleddet kan være flere ord: har læst.
+Find genstandsleddet: "Anna købte en ny cykel."|en ny cykel|Anna;købte;ny|Spørg: Hvad købte Anna? En ny cykel.
+Find genstandsleddet: "Hunden gravede et ben ned."|et ben|Hunden;gravede;ned|Spørg: Hvad gravede hunden ned? Et ben.
+Hvilken ordklasse er "på"?|forholdsord|biord;bindeord;stedord|På fortæller om forholdet mellem ting.
+Hvilken ordklasse er "fordi"?|bindeord|forholdsord;biord;stedord|Fordi binder to sætninger sammen.
+Hvilken ordklasse er "aldrig"?|biord|bindeord;tillægsord;stedord|Aldrig siger noget om, hvornår: et biord.
+Hvilken ordklasse er "syv"?|talord|navneord;tillægsord;biord|Tal er talord.
+Hvilken ordklasse er "smukt" i "et smukt hus"?|tillægsord|biord;navneord;udsagnsord|Smukt beskriver huset.
+Hvilken ordklasse er "nogen"?|stedord|biord;talord;navneord|Nogen er et ubestemt stedord.
+Det er svært at ___ en beslutning.|træffe|træffer|${NR}
+Hvad har du tænkt dig at ___?|lave|laver|${NR}
+Det, du ___, er rigtigt.|siger|sige|Her er det nutid: du siger.
+Han begyndte pludselig at ___.|græde|græder|${NR}
+Han gik ned ___ trappen.|ad|af|Ad bruges om vejen, man følger.
+Hun grinede ___ vittigheden.|ad|af|Det hedder at grine ad noget.
+Bogen er skrevet ___ en dansk forfatter.|af|ad|Af bruges om, hvem der gjorde noget.
+Jeg mødte ___ i byen.|dem|de|Prøv med "ham": Jeg mødte ham. Så hedder det dem.
+___, der kommer for sent, får ingen kage.|De|Dem|Prøv med "han": Han, der kommer ... Så hedder det de.
+Peter tog jakken på ___. (sin egen krop)|sig|ham|Når det er ham selv, bruger man sig.
+Mads cyklede hjem på ___ cykel. (Mads' egen)|sin|hans|Når det er grundleddets egen ting, bruger man sin.
+Mads lånte Peters cykel og passede godt på ___ cykel.|hans|sin|Cyklen er Peters, ikke Mads', så det hedder hans.
+Hvilket ord er stavet rigtigt?|desværre|desvære;desværer;disværre|Des + værre = desværre.
+Hvilket ord er stavet rigtigt?|interessant|interresant;interesant;intresant|Ét r og to s'er: interessant.
+Hvilket ord er stavet rigtigt?|selvfølgelig|selfølgelig;selvfølgeli;selvføligt|Selv + følge + lig.
+Hvilket ord er stavet rigtigt?|egentlig|egenlig;eintlig;egentli|Der er et stumt t: egentlig.
+Hvilken sætning har komma det rigtige sted?|Jeg går hjem, fordi jeg er træt.|Jeg går, hjem fordi jeg er træt.;Jeg går hjem fordi, jeg er træt.;Jeg, går hjem fordi jeg er træt.|Kommaet sættes foran ledsætningen, der starter med fordi.
+Hvilken sætning har komma det rigtige sted?|Da vi kom hjem, var der kage.|Da vi, kom hjem var der kage.;Da vi kom, hjem var der kage.;Da vi kom hjem var, der kage.|Kommaet sættes efter ledsætningen "Da vi kom hjem".
+Hvad er det modsatte af "positiv"?|negativ|neutral;glad;sur|Positiv og negativ er modsætninger.`)
+];
+
+// Engelsk: ordlister i kategorier [dansk, engelsk]. Forkerte svar trækkes fra samme kategori.
+const V=s=>s.trim().split('\n').map(l=>l.split(',').map(p=>p.split('=')));
+const VOC=[
+V(`hund=dog,kat=cat,fisk=fish,hest=horse,fugl=bird,ko=cow,gris=pig,and=duck
+rød=red,blå=blue,grøn=green,gul=yellow,sort=black,hvid=white,lyserød=pink
+én=one,to=two,tre=three,fire=four,fem=five,seks=six,ti=ten
+hej=hello,farvel=goodbye,tak=thank you,ja=yes,nej=no
+sol=sun,æble=apple,bold=ball,hus=house,mor=mum,far=dad,bil=car`),
+V(`bror=brother,søster=sister,bedstemor=grandmother,bedstefar=grandfather,mor=mother,far=father
+brød=bread,mælk=milk,ost=cheese,vand=water,kage=cake,is=ice cream,æg=egg
+hoved=head,hånd=hand,fod=foot,øje=eye,øre=ear,næse=nose,mund=mouth
+mandag=Monday,tirsdag=Tuesday,onsdag=Wednesday,torsdag=Thursday,fredag=Friday,lørdag=Saturday,søndag=Sunday
+bog=book,blyant=pencil,lærer=teacher,stol=chair,bord=table,skole=school
+sko=shoes,jakke=jacket,bukser=trousers,kjole=dress,sokker=socks,trøje=sweater`),
+V(`løbe=run,svømme=swim,spise=eat,sove=sleep,læse=read,skrive=write,synge=sing,danse=dance,drikke=drink
+regn=rain,sne=snow,vind=wind,sky=cloud,varm=hot,kold=cold
+by=town,skov=forest,strand=beach,have=garden,køkken=kitchen,bibliotek=library,butik=shop
+glad=happy,trist=sad,stor=big,lille=small,hurtig=fast,langsom=slow,sulten=hungry,træt=tired,bange=scared,sjov=funny`),
+V(`frihed=freedom,fremtid=future,venskab=friendship,viden=knowledge,sundhed=health,miljø=environment,regering=government
+vigtig=important,farlig=dangerous,nysgerrig=curious,ærlig=honest,stolt=proud,misundelig=jealous,nødvendig=necessary
+forklare=explain,beslutte=decide,forbedre=improve,undgå=avoid,opdage=discover,overleve=survive,forstå=understand`)
+];
+const EN=[
+P(`Hvad betyder "good morning"?|godmorgen|godnat;goddag;farvel|Good morning = godmorgen.
+Hvad betyder "How are you?"|Hvordan har du det?|Hvad hedder du?;Hvor bor du?;Hvor gammel er du?|How are you? = Hvordan har du det?`),
+P(`I ___ a girl.|am|is;are;be|Det hedder: I am.
+She ___ my sister.|is|am;are;be|Det hedder: she is, he is, it is.
+They ___ happy.|are|is;am;be|Det hedder: we are, you are, they are.
+Hvad skal der stå? "___ apple"|an|a|Foran vokallyd bruger man an.
+Hvad skal der stå? "___ dog"|a|an|Foran konsonantlyd bruger man a.
+One cat, two ...|cats|cat;cates;cat's|I flertal sætter man oftest -s på.
+Hvordan siger man "Jeg hedder Emma"?|My name is Emma.|My name are Emma.;Me name Emma.;I hedder Emma.|My name is ... = Jeg hedder ...
+Hvad betyder "How old are you?"|Hvor gammel er du?|Hvordan har du det?;Hvor bor du?;Hvad hedder du?|How old = hvor gammel.`),
+P(`She ___ to school every day.|goes|go;going;gone|Ved he, she og it får verbet -s i nutid.
+I ___ football on Mondays.|play|plays;playing;played|Ved I, you, we og they er der ingen -s.
+___ he like pizza?|Does|Do;Is;Are|Ved he, she og it spørger man med does.
+___ you like pizza?|Do|Does;Is;Am|Ved I, you, we og they spørger man med do.
+One child, two ...|children|childs;childes;childrens|Child er uregelmæssigt: children.
+One mouse, two ...|mice|mouses;mices;mousees|Mouse er uregelmæssigt: mice.
+One foot, two ...|feet|foots;feets;footes|Foot er uregelmæssigt: feet.
+There ___ three dogs in the garden.|are|is;am;be|Ved flere bruger man there are.
+We ___ watching TV right now.|are|is;am;be|Det hedder: we are.
+Hvad betyder "I am hungry"?|Jeg er sulten.|Jeg er vred.;Jeg er træt.;Jeg har travlt.|Hungry = sulten.
+Hvordan spørger man "Hvor bor du?"|Where do you live?|Where are you live?;Where you live?;Who do you live?|Where do you live? = Hvor bor du?
+The cat is ___ the table. (under)|under|on;in;behind|Under = under.
+The ball is ___ the box. (i)|in|on;at;under|In = i.`),
+P(`Yesterday I ___ to the cinema.|went|goed;go;gone|Go er uregelmæssigt: go, went, gone.
+Last week she ___ a big whale.|saw|seed;see;seen|See er uregelmæssigt: see, saw, seen.
+He ___ a new phone yesterday.|bought|buyed;buy;boughted|Buy er uregelmæssigt: buy, bought, bought.
+We ___ pizza last night.|ate|eated;eat;eaten|Eat er uregelmæssigt: eat, ate, eaten.
+Big, bigger, ...|biggest|bigest;more big;most big|Big, bigger, biggest.
+Good, ..., best|better|gooder;more good;best|Good, better, best.
+Bad, worse, ...|worst|baddest;worser;most bad|Bad, worse, worst.
+Beautiful, more beautiful, ...|most beautiful|beautifullest;more beautifuller;beautifulest|Lange ord: more og most.
+I have ___ to London twice.|been|was;be;being|Have been = har været.
+He ___ like fish.|doesn't|don't;isn't;not|Ved he, she og it: doesn't.
+If it rains, we ___ stay inside.|will|would;are;was|If + nutid, så will.
+Hvordan oversætter man "Hun har boet i Danmark i tre år"?|She has lived in Denmark for three years.|She has lived in Denmark since three years.;She lives in Denmark in three years.;She have lived in Denmark for three years.|For bruges om en periode, since om et tidspunkt.
+Hvordan oversætter man "Jeg glæder mig til sommerferien"?|I'm looking forward to the summer holidays.|I glad me to the summer holidays.;I'm happy me for the summer holidays.;I look forward the summer holidays.|At glæde sig til = to look forward to.
+Hvad betyder "eventually"?|til sidst|eventuelt;måske;aldrig|Pas på: eventually betyder til sidst, ikke eventuelt.
+Hvad betyder "actually"?|faktisk|aktuelt;nu;altid|Pas på: actually betyder faktisk.`)
+];
+function vocabQs(lv){
+  const out=[];
+  for(const cat of VOC[lv]){
+    for(const [dk,en] of cat){
+      const others=cat.filter(p=>p[1]!==en);
+      const pick=shuffle(others).slice(0,3);
+      if(Math.random()<.55) out.push({q:`Hvad hedder "${dk}" på engelsk?`,a:en,w:pick.map(p=>p[1]),t:`${dk[0].toUpperCase()+dk.slice(1)} hedder ${en} på engelsk.`,say:en});
+      else out.push({q:`Hvad betyder "${en}"?`,a:dk,w:pick.map(p=>p[0]),t:`${en[0].toUpperCase()+en.slice(1)} betyder ${dk}.`,say:en,ask:1});
+    }
+  }
+  return out;
+}
+
+/* ---------- Tilstand ---------- */
+const SUBJ={da:{n:'Dansk grammatik',d:'Rim, ordklasser, stavning, nutids-r og meget mere.',art:'book'},en:{n:'Engelsk',d:'Lær engelske ord og sætninger, forklaret på dansk.',art:'flag'}};
+const GRADES=[['0.–1. klasse','Første ord, rim og bogstaver'],['2.–3. klasse','Ordklasser, flertal og datid'],['4.–5. klasse','Bøjning, nutids-r og grammatik'],['6.–7. klasse','Sætningsled, komma og svære ord']];
+let S={},sound=true;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+sound=store.get('mj-sound')!==false;
+
+function show(id){for(const s of document.querySelectorAll('section'))s.classList.toggle('hide',s.id!==id);$('back').classList.toggle('hide',id==='s-subject');window.scrollTo(0,0);S.screen=id}
+function renderSubjects(){
+  $('subjects').innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="pick" type="button" data-s="${k}"><div class="art">${ART[s.art]}</div><h3>${s.n}</h3><p>${s.d}</p></button>`).join('');
+}
+function renderGrades(){
+  $('cr1').innerHTML=`<span>${SUBJ[S.subj].n}</span>`;
+  $('grades').innerHTML=GRADES.map(([n,d],i)=>{const b=store.get(`mj-best-${S.subj}-${i}`);return`<button class="pick" type="button" data-g="${i}"><h3>${n}</h3><p>${d}</p>${b?`<span class="best">Bedste: ${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`:''}</button>`}).join('');
+}
+function renderHeroes(){
+  $('cr2').innerHTML=`<span>${SUBJ[S.subj].n}</span><span>${GRADES[S.grade][0]}</span>`;
+  $('heroes').innerHTML=Object.entries(HEROES).map(([k,h])=>`<button class="pick" type="button" data-h="${k}"><div class="art">${ART[k]}</div><h3>${h.n}</h3><p>${h.d}</p></button>`).join('');
+}
+
+/* ---------- Lyd ---------- */
+let ac;
+function beep(ok){
+  if(!sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[523,659,784]:[330,247];
+    notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.15,ac.currentTime+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.09+.2);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.09);o.stop(ac.currentTime+i*.09+.22)})}catch(e){}
+}
+function speak(text,lang){
+  try{const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
+}
+function readQ(){
+  const q=S.cur;if(!q)return;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(q.ask&&q.say){speak('Hvad betyder','da-DK');speak(q.say,'en-GB')}
+  else speak(q.q.replace(/___/g,'prik prik prik').replace(/"/g,''),'da-DK');
+}
+
+/* ---------- Spil ---------- */
+function newPool(){
+  const lv=S.grade;
+  let pool=S.subj==='da'?DA[lv].slice():[...EN[lv],...vocabQs(lv)];
+  if(S.subj==='en'&&lv===3)pool=pool.concat(EN[2].filter(()=>Math.random()<.4));
+  if(S.subj==='da'&&lv>0)pool=pool.concat(shuffle(DA[lv-1]).slice(0,5));
+  S.pool=shuffle(pool);
+}
+function startGame(){
+  S.mi=0;S.hp=5;S.charge=0;S.mistakes=0;S.right=0;S.sniff=false;newPool();
+  $('hsvg').innerHTML=ART[S.hero];$('hname').textContent=HEROES[S.hero].n;$('spname').textContent=HEROES[S.hero].sp;
+  show('s-battle');startMonster();
+}
+function startMonster(){
+  const m=MONSTERS[S.mi];S.mmax=m[2]+(S.grade>1?1:0);S.mhp=S.mmax;
+  $('msvg').innerHTML=ART[m[0]];$('mname').textContent=m[1];
+  $('stage').textContent=`Monster ${S.mi+1} af ${MONSTERS.length}`;
+  draw();nextQ();
+}
+function draw(){
+  $('hearts').innerHTML=Array.from({length:5},(_,i)=>heart(i<S.hp)).join('');
+  $('mhp').style.width=(S.mhp/S.mmax*100)+'%';
+  $('spm').style.width=Math.min(S.charge,3)/3*100+'%';
+  $('spbtn').disabled=S.charge<3||S.busy;
+}
+function nextQ(){
+  if(!S.pool.length)newPool();
+  const q=S.pool.pop();S.cur=q;S.busy=false;
+  $('q').textContent=q.q;
+  const opts=shuffle([q.a,...q.w.filter(w=>w!==q.a).slice(0,3)]);
+  $('opts').innerHTML=opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${esc(o)}</button>`).join('');
+  S.opts=opts;$('fb').classList.add('hide');
+  if(S.sniff){S.sniff=false;sniff()}
+  draw();
+}
+function sniff(){
+  const btns=[...$('opts').children].filter(b=>S.opts[b.dataset.i]!==S.cur.a);
+  const n=Math.min(2,btns.length-1);
+  if(n<1){S.sniff=true;return}
+  shuffle(btns).slice(0,n).forEach(b=>b.classList.add('gone'));
+}
+function pop(el,text,color){
+  const r=el.getBoundingClientRect(),sr=$('sky').getBoundingClientRect();
+  const d=document.createElement('div');d.className='boom';d.textContent=text;d.style.color=color||'';
+  d.style.left=(r.left-sr.left+r.width/2-20)+'px';d.style.top=(r.top-sr.top+20)+'px';
+  $('sky').appendChild(d);setTimeout(()=>d.remove(),950);
+}
+function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function answer(i){
+  if(S.busy)return;S.busy=true;
+  const pick=S.opts[i],ok=pick===S.cur.a,btns=[...$('opts').children];
+  btns.forEach(b=>{b.disabled=true;if(S.opts[b.dataset.i]===S.cur.a)b.classList.add('ok');else if(b.dataset.i==i)b.classList.add('no')});
+  beep(ok);
+  if(ok){
+    S.right++;S.charge=Math.min(3,S.charge+1);S.mhp=Math.max(0,S.mhp-1);
+    anim($('hero'),'lunge');setTimeout(()=>{anim($('mon'),'hit');pop($('mon'),'-1')},200);
+    $('fbt').innerHTML=`Rigtigt! ${esc(S.cur.t)?`<small>${esc(S.cur.t)}</small>`:''}`;
+  }else{
+    S.mistakes++;S.hp--;
+    anim($('mon'),'rlunge');setTimeout(()=>{anim($('hero'),'hit');pop($('hero'),'-1','#ff6b6b')},200);
+    $('fbt').innerHTML=`Øv, det rigtige svar er <b>${esc(S.cur.a)}</b>.<small>${esc(S.cur.t)}</small>`;
+  }
+  if(S.cur.say&&sound)setTimeout(()=>speak(S.cur.say,'en-GB'),350);
+  draw();$('spbtn').disabled=true;
+  $('next').textContent=S.mhp<=0?(S.mi===MONSTERS.length-1?'Se din sejr':'Næste monster'):S.hp<=0?'Videre':'Næste spørgsmål';
+  $('fb').classList.remove('hide');$('next').focus({preventScroll:true});
+}
+function next(){
+  if(S.hp<=0)return end(false);
+  if(S.mhp<=0){S.mi++;if(S.mi>=MONSTERS.length)return end(true);return startMonster()}
+  nextQ();
+}
+function special(){
+  if(S.charge<3||S.busy)return;S.charge=0;
+  if(S.hero==='demon'){S.mhp=Math.max(0,S.mhp-2);anim($('mon'),'hit');pop($('mon'),'-2','#ff7a2f');beep(true);
+    if(S.mhp<=0){S.busy=true;$('fbt').innerHTML='Ildkuglen ramte! Monsteret flygter ind i skoven.';$('next').textContent=S.mi===MONSTERS.length-1?'Se din sejr':'Næste monster';$('fb').classList.remove('hide');[...$('opts').children].forEach(b=>b.disabled=true)}}
+  else if(S.hero==='witch'){S.hp=Math.min(5,S.hp+2);pop($('hero'),'+2','#7fe08a');beep(true)}
+  else{sniff();beep(true)}
+  draw();
+}
+function end(win){
+  const stars=win?(S.mistakes<=2?3:S.mistakes<=6?2:1):0;
+  if(win){const k=`mj-best-${S.subj}-${S.grade}`;if((store.get(k)||0)<stars)store.set(k,stars)}
+  $('endart').innerHTML=`<div style="width:180px">${ART[win?S.hero:MONSTERS[S.mi][0]]}</div>`;
+  $('endh').textContent=win?'Du jog alle monstrene væk!':'Monsteret vandt denne gang';
+  $('stars').innerHTML=win?[0,1,2].map(i=>star(i<stars)).join(''):'';
+  $('endp').textContent=win?`${HEROES[S.hero].n} svarede rigtigt ${S.right} gange og lavede ${S.mistakes} fejl.`:`Du nåede til monster ${S.mi+1}. Prøv igen, så får du nye hjerter og starter forfra.`;
+  show('s-end');
+}
+
+/* ---------- Knapper ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){S.subj=b.dataset.s;renderGrades();show('s-grade')}
+  else if(b.dataset.g){S.grade=+b.dataset.g;renderHeroes();show('s-hero')}
+  else if(b.dataset.h){S.hero=b.dataset.h;startGame()}
+  else if(b.classList.contains('opt'))answer(+b.dataset.i);
+});
+$('next').onclick=next;$('spbtn').onclick=special;$('read').onclick=readQ;
+$('again').onclick=startGame;
+$('menu').onclick=()=>{renderSubjects();show('s-subject')};
+$('back').onclick=()=>{const m={'s-grade':'s-subject','s-hero':'s-grade','s-battle':'s-hero','s-end':'s-subject'};const t=m[S.screen];if(t==='s-grade')renderGrades();if(t==='s-hero')renderHeroes();show(t)};
+function setSnd(){$('snd').setAttribute('aria-pressed',sound);$('snd').querySelector('span').textContent=sound?'Lyd til':'Lyd fra'}
+$('snd').onclick=()=>{sound=!sound;store.set('mj-sound',sound);setSnd()};
+document.addEventListener('keydown',e=>{if(S.screen!=='s-battle')return;if(!S.busy&&/^[1-4]$/.test(e.key)){const b=$('opts').children[e.key-1];if(b&&!b.classList.contains('gone'))answer(+b.dataset.i)}});
+setSnd();renderSubjects();show('s-subject');
+}
+</script>
+</body>
+</html>
