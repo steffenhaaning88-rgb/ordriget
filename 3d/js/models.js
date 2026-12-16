@@ -75,7 +75,7 @@ function heroModel(cls) {
     part(H.head, sph, T(0xd8dce4), 0, -0.16, 0.32, 0.2, 0.15, 0.18);
     part(H.head, sph, B(0x1a1420), 0, -0.1, 0.5, 0.06, 0.05, 0.04, false);
     part(H.head, sph, dark, 0, 0.3, -0.05, 0.3, 0.16, 0.3);
-    for (const hand of [H.handL, H.handR]) for (const x of [-0.06, 0, 0.06]) { const c = part(hand, cone, T(0xffffff), x, -0.56, 0.06, 0.025, 0.12, 0.025); c.rotation.x = Math.PI; }
+    H.claws = [H.handL, H.handR].map(h => { const g = new THREE.Group(); h.add(g); return g; }); for (const hand of H.claws) for (const x of [-0.06, 0, 0.06]) { const c = part(hand, cone, T(0xffffff), x, -0.56, 0.06, 0.025, 0.12, 0.025); c.rotation.x = Math.PI; }
     const tail = new THREE.Group(); tail.position.set(0, 0.68, -0.28); H.body.add(tail); H.tail = tail;
     const tl = part(tail, sph, fur, 0, 0.05, -0.25, 0.14, 0.14, 0.36); tl.rotation.x = -0.7; part(tail, sph, T(0xe8ecf2), 0, 0.26, -0.48, 0.1, 0.1, 0.14);
   }
