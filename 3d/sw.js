@@ -1,6 +1,6 @@
 // Service worker: spillet virker også uden net, når det har været åbnet én gang.
 // Henter altid den nyeste version, når der er net (network-first).
-const CACHE = 'ord-riget-3d-v3';
+const CACHE = 'ord-riget-3d-v4';
 const FILES = ['wordgen', 'gamedata', 'core', 'gfx', 'data', 'models_ext', 'models', 'world', 'biomes', 'battle', 'game', 'petdata', 'extras'];
 const SHELL = ['./', './index.html', './css/style.css', './manifest.webmanifest', './icons/icon-192.png', ...FILES.map(f => `./js/${f}.js`)];
 const CDN = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
