@@ -1,0 +1,2068 @@
+{
+ "bo": [
+  {
+   "id": "solsikkeengen",
+   "num": 11,
+   "name": "Solsikke-Engen",
+   "subtitle": "Honning, humlebier & gyldne marker",
+   "badge": "bg-yellow-600/30 text-yellow-200 border-yellow-400/50",
+   "seed": 11011,
+   "biome": "meadow",
+   "palette": {
+    "floorA": "#a3e635",
+    "floorB": "#bef264",
+    "path": "#ca8a04",
+    "liquid": "#38bdf8",
+    "wall": "#4d7c0f",
+    "obsA": "#facc15",
+    "obsB": "#65a30d",
+    "decor": "#fde047"
+   },
+   "material": {
+    "id": "honningrav",
+    "name": "Honning-Rav",
+    "color": "#facc15",
+    "dark": "#a16207",
+    "shape": "gem"
+   },
+   "enemies": [
+    {
+     "id": "humlebi",
+     "name": "Humle-Bi",
+     "shape": "insect",
+     "color": "#eab308",
+     "accent": "#fef9c3"
+    },
+    {
+     "id": "engmus",
+     "name": "Eng-Mus",
+     "shape": "beast",
+     "color": "#a8a29e",
+     "accent": "#fde68a"
+    }
+   ],
+   "boss": {
+    "id": "dronning_bi",
+    "name": "Dronning Bi-Bogstav",
+    "shape": "insect",
+    "color": "#ca8a04",
+    "accent": "#fef08a",
+    "focus": "plus_minus_easy",
+    "line": "Summ summ! Mine arbejdsbier beskytter mig — bryd skjoldet!"
+   }
+  },
+  {
+   "id": "svampeskoven",
+   "num": 12,
+   "name": "Svampeskoven",
+   "subtitle": "Lysende sporer & giftige hatte",
+   "badge": "bg-pink-600/30 text-pink-200 border-pink-400/50",
+   "seed": 12012,
+   "biome": "forest",
+   "palette": {
+    "floorA": "#4c1d95",
+    "floorB": "#5b21b6",
+    "path": "#a16207",
+    "liquid": "#14b8a6",
+    "wall": "#2e1065",
+    "obsA": "#dc2626",
+    "obsB": "#f472b6",
+    "decor": "#f0abfc"
+   },
+   "material": {
+    "id": "sporeperle",
+    "name": "Spore-Perle",
+    "color": "#f472b6",
+    "dark": "#9d174d",
+    "shape": "pearl"
+   },
+   "enemies": [
+    {
+     "id": "svampegnom",
+     "name": "Svampe-Gnom",
+     "shape": "humanoid",
+     "color": "#dc2626",
+     "accent": "#fef2f2"
+    },
+    {
+     "id": "sporesnegl",
+     "name": "Spore-Snegl",
+     "shape": "blob",
+     "color": "#a78bfa",
+     "accent": "#ede9fe"
+    }
+   ],
+   "boss": {
+    "id": "sporax",
+    "name": "Kæmpe-Svampen Sporax",
+    "shape": "blob",
+    "color": "#be123c",
+    "accent": "#fbcfe8",
+    "focus": "tables",
+    "line": "Sporerne gør dig forvirret! Husk dine ordklasser!"
+   }
+  },
+  {
+   "id": "kanaldalen",
+   "num": 13,
+   "name": "Kanaldalen",
+   "subtitle": "Vandmøller & stille kanaler",
+   "badge": "bg-sky-600/30 text-sky-200 border-sky-400/50",
+   "seed": 13013,
+   "biome": "meadow",
+   "palette": {
+    "floorA": "#86efac",
+    "floorB": "#6ee7b7",
+    "path": "#a8a29e",
+    "liquid": "#0284c7",
+    "wall": "#0f766e",
+    "obsA": "#78716c",
+    "obsB": "#0ea5e9",
+    "decor": "#fde68a"
+   },
+   "material": {
+    "id": "moellesten",
+    "name": "Mølle-Sten",
+    "color": "#94a3b8",
+    "dark": "#334155",
+    "shape": "ingot"
+   },
+   "enemies": [
+    {
+     "id": "molle_rotte",
+     "name": "Mølle-Rotte",
+     "shape": "beast",
+     "color": "#78716c",
+     "accent": "#e7e5e4"
+    },
+    {
+     "id": "kanalkarpe",
+     "name": "Kanal-Karpe",
+     "shape": "fish",
+     "color": "#f97316",
+     "accent": "#fed7aa"
+    }
+   ],
+   "boss": {
+    "id": "molle_mester",
+    "name": "Mølle-Mester Kværn",
+    "shape": "golem",
+    "color": "#57534e",
+    "accent": "#7dd3fc",
+    "focus": "mult_div",
+    "line": "Møllehjulet maler dine fejl til mel!"
+   }
+  },
+  {
+   "id": "lyngheden",
+   "num": 14,
+   "name": "Lyngheden",
+   "subtitle": "Violet hede & snigende tåge",
+   "badge": "bg-purple-600/30 text-purple-200 border-purple-400/50",
+   "seed": 14014,
+   "biome": "forest",
+   "palette": {
+    "floorA": "#7e22ce",
+    "floorB": "#6b21a8",
+    "path": "#a8a29e",
+    "liquid": "#4338ca",
+    "wall": "#3b0764",
+    "obsA": "#a21caf",
+    "obsB": "#581c87",
+    "decor": "#e9d5ff"
+   },
+   "material": {
+    "id": "lyngkrystal",
+    "name": "Lyng-Krystal",
+    "color": "#c084fc",
+    "dark": "#6b21a8",
+    "shape": "gem"
+   },
+   "enemies": [
+    {
+     "id": "taagealf",
+     "name": "Tåge-Alf",
+     "shape": "ghost",
+     "color": "#a5b4fc",
+     "accent": "#eef2ff"
+    },
+    {
+     "id": "hederaev",
+     "name": "Hede-Ræv",
+     "shape": "beast",
+     "color": "#ea580c",
+     "accent": "#fed7aa"
+    }
+   ],
+   "boss": {
+    "id": "hedeheks",
+    "name": "Hedeheksen Rest",
+    "shape": "humanoid",
+    "color": "#6d28d9",
+    "accent": "#f0abfc",
+    "focus": "minus_missing",
+    "line": "Hihi! Jeg trækker ord ud af tågen — find det manglende!"
+   }
+  },
+  {
+   "id": "vikingestranden",
+   "num": 15,
+   "name": "Vikingestranden",
+   "subtitle": "Langskibe, klipper & kolde bølger",
+   "badge": "bg-cyan-600/30 text-cyan-200 border-cyan-400/50",
+   "seed": 15015,
+   "biome": "desert",
+   "palette": {
+    "floorA": "#e7d5a8",
+    "floorB": "#d9c48f",
+    "path": "#92400e",
+    "liquid": "#0369a1",
+    "wall": "#334155",
+    "obsA": "#64748b",
+    "obsB": "#7c2d12",
+    "decor": "#f1f5f9"
+   },
+   "material": {
+    "id": "havjern",
+    "name": "Havjern",
+    "color": "#7dd3fc",
+    "dark": "#1e3a5f",
+    "shape": "ingot"
+   },
+   "enemies": [
+    {
+     "id": "viking_draug",
+     "name": "Viking-Draug",
+     "shape": "humanoid",
+     "color": "#475569",
+     "accent": "#cbd5e1"
+    },
+    {
+     "id": "maage_pirat",
+     "name": "Måge-Pirat",
+     "shape": "bird",
+     "color": "#e2e8f0",
+     "accent": "#facc15"
+    }
+   ],
+   "boss": {
+    "id": "jarl_hammer",
+    "name": "Jarl Grammatik-Hammer",
+    "shape": "humanoid",
+    "color": "#7f1d1d",
+    "accent": "#fbbf24",
+    "focus": "tables",
+    "line": "Ved Odins skæg! Grammatikken skal sidde som en økse!"
+   }
+  },
+  {
+   "id": "slotsruinen",
+   "num": 16,
+   "name": "Slotsruinen",
+   "subtitle": "Gamle mure & vandrende spøgelser",
+   "badge": "bg-slate-500/30 text-slate-200 border-slate-400/50",
+   "seed": 16016,
+   "biome": "cave",
+   "palette": {
+    "floorA": "#475569",
+    "floorB": "#3f4b5e",
+    "path": "#64748b",
+    "liquid": "#1e3a8a",
+    "wall": "#1e293b",
+    "obsA": "#94a3b8",
+    "obsB": "#334155",
+    "decor": "#e2e8f0"
+   },
+   "material": {
+    "id": "ruinsten",
+    "name": "Spøgelses-Sten",
+    "color": "#cbd5e1",
+    "dark": "#475569",
+    "shape": "shard"
+   },
+   "enemies": [
+    {
+     "id": "skelet_vagt",
+     "name": "Skelet-Vagt",
+     "shape": "skull",
+     "color": "#e5e7eb",
+     "accent": "#9ca3af"
+    },
+    {
+     "id": "rustning_spog",
+     "name": "Rustnings-Spøgelse",
+     "shape": "ghost",
+     "color": "#94a3b8",
+     "accent": "#e0f2fe"
+    }
+   ],
+   "boss": {
+    "id": "sir_minus",
+    "name": "Sir Mellemrum den Hullede",
+    "shape": "humanoid",
+    "color": "#334155",
+    "accent": "#a5b4fc",
+    "focus": "minus_missing",
+    "line": "Mit hul i rustningen er et manglende ord — find det!"
+   }
+  },
+  {
+   "id": "bambusjunglen",
+   "num": 17,
+   "name": "Bambusjunglen",
+   "subtitle": "Tæt bambus & tigerspor",
+   "badge": "bg-green-600/30 text-green-200 border-green-400/50",
+   "seed": 17017,
+   "biome": "forest",
+   "palette": {
+    "floorA": "#16a34a",
+    "floorB": "#15803d",
+    "path": "#a16207",
+    "liquid": "#0d9488",
+    "wall": "#14532d",
+    "obsA": "#4d7c0f",
+    "obsB": "#84cc16",
+    "decor": "#bbf7d0"
+   },
+   "material": {
+    "id": "jade",
+    "name": "Jungle-Jade",
+    "color": "#4ade80",
+    "dark": "#166534",
+    "shape": "gem"
+   },
+   "enemies": [
+    {
+     "id": "jungleabe",
+     "name": "Jungle-Abe",
+     "shape": "beast",
+     "color": "#92400e",
+     "accent": "#fde68a"
+    },
+    {
+     "id": "slangespiral",
+     "name": "Slange-Spiral",
+     "shape": "serpent",
+     "color": "#65a30d",
+     "accent": "#ecfccb"
+    }
+   ],
+   "boss": {
+    "id": "tiger_dobbelt",
+    "name": "Tigeren Dobbelt",
+    "shape": "beast",
+    "color": "#ea580c",
+    "accent": "#1c1917",
+    "focus": "div_half_double",
+    "line": "Dobbelt så hurtig, halvt så sulten — bøj mig rigtigt!"
+   }
+  },
+  {
+   "id": "askesletten",
+   "num": 18,
+   "name": "Askesletten",
+   "subtitle": "Gløder, aske & ulmende kul",
+   "badge": "bg-orange-600/30 text-orange-200 border-orange-400/50",
+   "seed": 18018,
+   "biome": "volcano",
+   "palette": {
+    "floorA": "#44403c",
+    "floorB": "#3b3633",
+    "path": "#78716c",
+    "liquid": "#f97316",
+    "wall": "#1c1917",
+    "obsA": "#292524",
+    "obsB": "#ea580c",
+    "decor": "#fdba74"
+   },
+   "material": {
+    "id": "askerubin",
+    "name": "Aske-Rubin",
+    "color": "#fb923c",
+    "dark": "#7c2d12",
+    "shape": "gem"
+   },
+   "enemies": [
+    {
+     "id": "gloed_salamander",
+     "name": "Glød-Salamander",
+     "shape": "serpent",
+     "color": "#f97316",
+     "accent": "#fef08a"
+    },
+    {
+     "id": "kul_golem",
+     "name": "Kul-Golem",
+     "shape": "golem",
+     "color": "#292524",
+     "accent": "#f97316"
+    }
+   ],
+   "boss": {
+    "id": "askefeniks",
+    "name": "Askefeniksen Brand",
+    "shape": "bird",
+    "color": "#dc2626",
+    "accent": "#fde047",
+    "focus": "mixed",
+    "line": "Fra asken rejser jeg mig igen — slå mig gang på gang!"
+   }
+  },
+  {
+   "id": "spejlsoeen",
+   "num": 19,
+   "name": "Spejlsøen",
+   "subtitle": "Blank is & dobbelte billeder",
+   "badge": "bg-blue-600/30 text-blue-200 border-blue-400/50",
+   "seed": 19019,
+   "biome": "ice",
+   "palette": {
+    "floorA": "#bae6fd",
+    "floorB": "#a5d8f5",
+    "path": "#e0f2fe",
+    "liquid": "#1d4ed8",
+    "wall": "#1e40af",
+    "obsA": "#7dd3fc",
+    "obsB": "#e0f2fe",
+    "decor": "#ffffff"
+   },
+   "material": {
+    "id": "spejlskaer",
+    "name": "Spejl-Skår",
+    "color": "#e0f2fe",
+    "dark": "#0c4a6e",
+    "shape": "shard"
+   },
+   "enemies": [
+    {
+     "id": "spejl_dobbelt",
+     "name": "Spejl-Dobbeltgænger",
+     "shape": "humanoid",
+     "color": "#93c5fd",
+     "accent": "#ffffff"
+    },
+    {
+     "id": "is_svane",
+     "name": "Is-Svane",
+     "shape": "bird",
+     "color": "#f1f5f9",
+     "accent": "#38bdf8"
+    }
+   ],
+   "boss": {
+    "id": "spejldronning",
+    "name": "Spejl-Dronningen Halv",
+    "shape": "ghost",
+    "color": "#6366f1",
+    "accent": "#e0e7ff",
+    "focus": "div_half_double",
+    "line": "Jeg er kun halvdelen af mit spejlbillede — bøj og stav!"
+   }
+  },
+  {
+   "id": "karnevalsbyen",
+   "num": 20,
+   "name": "Karnevalsbyen",
+   "subtitle": "Ballonner, konfetti & kringlede klovne",
+   "badge": "bg-pink-600/30 text-pink-200 border-pink-400/50",
+   "seed": 20020,
+   "biome": "meadow",
+   "palette": {
+    "floorA": "#f9a8d4",
+    "floorB": "#f472b6",
+    "path": "#fde047",
+    "liquid": "#8b5cf6",
+    "wall": "#7e22ce",
+    "obsA": "#ef4444",
+    "obsB": "#3b82f6",
+    "decor": "#fef08a"
+   },
+   "material": {
+    "id": "konfettistjerne",
+    "name": "Konfetti-Stjerne",
+    "color": "#f472b6",
+    "dark": "#be185d",
+    "shape": "star"
+   },
+   "enemies": [
+    {
+     "id": "klovn_goegler",
+     "name": "Klovn-Gøgler",
+     "shape": "humanoid",
+     "color": "#ef4444",
+     "accent": "#fef08a"
+    },
+    {
+     "id": "ballon_spog",
+     "name": "Ballon-Spøg",
+     "shape": "blob",
+     "color": "#3b82f6",
+     "accent": "#bfdbfe"
+    }
+   ],
+   "boss": {
+    "id": "klovnkongen",
+    "name": "Klovn-Kongen Kvotient",
+    "shape": "humanoid",
+    "color": "#7e22ce",
+    "accent": "#facc15",
+    "focus": "mult_div",
+    "line": "Ha ha ha! Stav dig ud af mit cirkustelt!"
+   }
+  },
+  {
+   "id": "kobberminerne",
+   "num": 21,
+   "name": "Kobberminerne",
+   "subtitle": "Dybe skakter & glimtende malm",
+   "badge": "bg-amber-700/30 text-amber-200 border-amber-500/50",
+   "seed": 21021,
+   "biome": "cave",
+   "palette": {
+    "floorA": "#78350f",
+    "floorB": "#6b2f0e",
+    "path": "#a16207",
+    "liquid": "#0f766e",
+    "wall": "#2c1608",
+    "obsA": "#b45309",
+    "obsB": "#14b8a6",
+    "decor": "#fdba74"
+   },
+   "material": {
+    "id": "kobberbarre",
+    "name": "Kobber-Barre",
+    "color": "#fb923c",
+    "dark": "#78350f",
+    "shape": "ingot"
+   },
+   "enemies": [
+    {
+     "id": "grave_muldvarp",
+     "name": "Grave-Muldvarp",
+     "shape": "beast",
+     "color": "#44403c",
+     "accent": "#fda4af"
+    },
+    {
+     "id": "malm_golem",
+     "name": "Malm-Golem",
+     "shape": "golem",
+     "color": "#b45309",
+     "accent": "#5eead4"
+    }
+   ],
+   "boss": {
+    "id": "kobberkaempe",
+    "name": "Kobber-Kæmpen Gruber",
+    "shape": "golem",
+    "color": "#9a3412",
+    "accent": "#fdba74",
+    "focus": "plus_minus_easy",
+    "line": "Jeg graver dybere end dine ord kan nå!"
+   }
+  },
+  {
+   "id": "maaneklitterne",
+   "num": 22,
+   "name": "Måneklitterne",
+   "subtitle": "Sølvsand under to måner",
+   "badge": "bg-indigo-600/30 text-indigo-200 border-indigo-400/50",
+   "seed": 22022,
+   "biome": "desert",
+   "palette": {
+    "floorA": "#c7d2fe",
+    "floorB": "#b4bff5",
+    "path": "#818cf8",
+    "liquid": "#312e81",
+    "wall": "#312e81",
+    "obsA": "#6366f1",
+    "obsB": "#a5b4fc",
+    "decor": "#fef9c3"
+   },
+   "material": {
+    "id": "maanestoev",
+    "name": "Måne-Støv",
+    "color": "#e2e8f0",
+    "dark": "#1e293b",
+    "shape": "star"
+   },
+   "enemies": [
+    {
+     "id": "nat_raev",
+     "name": "Nat-Ræv",
+     "shape": "beast",
+     "color": "#312e81",
+     "accent": "#c7d2fe"
+    },
+    {
+     "id": "sand_spog",
+     "name": "Sand-Spøgelse",
+     "shape": "ghost",
+     "color": "#e0e7ff",
+     "accent": "#6366f1"
+    }
+   ],
+   "boss": {
+    "id": "maanesfinx",
+    "name": "Månesfinxen Ord-Tut",
+    "shape": "beast",
+    "color": "#4338ca",
+    "accent": "#fde68a",
+    "focus": "tables",
+    "line": "Svar på min gåde: hvad er ordet, der aldrig sover?"
+   }
+  },
+  {
+   "id": "slikkelandet",
+   "num": 23,
+   "name": "Slikkelandet",
+   "subtitle": "Sukkerbjerge & chokoladefloder",
+   "badge": "bg-rose-600/30 text-rose-200 border-rose-400/50",
+   "seed": 23023,
+   "biome": "meadow",
+   "palette": {
+    "floorA": "#fbcfe8",
+    "floorB": "#f9a8d4",
+    "path": "#fde68a",
+    "liquid": "#7c2d12",
+    "wall": "#be185d",
+    "obsA": "#f43f5e",
+    "obsB": "#22c55e",
+    "decor": "#ffffff"
+   },
+   "material": {
+    "id": "lakridsperle",
+    "name": "Lakrids-Perle",
+    "color": "#f9a8d4",
+    "dark": "#831843",
+    "shape": "pearl"
+   },
+   "enemies": [
+    {
+     "id": "gummibjoern",
+     "name": "Gummibjørn",
+     "shape": "beast",
+     "color": "#ef4444",
+     "accent": "#fecaca"
+    },
+    {
+     "id": "slikkepind_soldat",
+     "name": "Slikkepind-Soldat",
+     "shape": "humanoid",
+     "color": "#22c55e",
+     "accent": "#f0fdf4"
+    }
+   ],
+   "boss": {
+    "id": "lakridsdrage",
+    "name": "Lakrids-Dragen Sukker",
+    "shape": "serpent",
+    "color": "#1f2937",
+    "accent": "#f472b6",
+    "focus": "mult_div",
+    "line": "Sødt og sejt! Tyg dig igennem mit skjold!"
+   }
+  },
+  {
+   "id": "taagebjergene",
+   "num": 24,
+   "name": "Tågebjergene",
+   "subtitle": "Skyggefulde tinder & hvisken i tågen",
+   "badge": "bg-slate-500/30 text-slate-200 border-slate-300/50",
+   "seed": 24024,
+   "biome": "ice",
+   "palette": {
+    "floorA": "#94a3b8",
+    "floorB": "#8494a9",
+    "path": "#cbd5e1",
+    "liquid": "#475569",
+    "wall": "#334155",
+    "obsA": "#64748b",
+    "obsB": "#e2e8f0",
+    "decor": "#f8fafc"
+   },
+   "material": {
+    "id": "taagekrystal",
+    "name": "Tåge-Krystal",
+    "color": "#a5b4fc",
+    "dark": "#3730a3",
+    "shape": "shard"
+   },
+   "enemies": [
+    {
+     "id": "taage_ulv",
+     "name": "Tåge-Ulv",
+     "shape": "beast",
+     "color": "#64748b",
+     "accent": "#f1f5f9"
+    },
+    {
+     "id": "sky_spog",
+     "name": "Sky-Spøgelse",
+     "shape": "ghost",
+     "color": "#cbd5e1",
+     "accent": "#1e293b"
+    }
+   ],
+   "boss": {
+    "id": "nul_fenris",
+    "name": "Skyggeulven Nul-Fenris",
+    "shape": "beast",
+    "color": "#0f172a",
+    "accent": "#a5b4fc",
+    "focus": "minus_missing",
+    "line": "I tågen forsvinder ord... find dem igen!"
+   }
+  },
+  {
+   "id": "urskoven",
+   "num": 25,
+   "name": "Urskoven",
+   "subtitle": "Kæmpebregner & brølende dinosaurer",
+   "badge": "bg-lime-600/30 text-lime-200 border-lime-400/50",
+   "seed": 25025,
+   "biome": "forest",
+   "palette": {
+    "floorA": "#3f6212",
+    "floorB": "#365314",
+    "path": "#854d0e",
+    "liquid": "#0e7490",
+    "wall": "#1a2e05",
+    "obsA": "#166534",
+    "obsB": "#a3e635",
+    "decor": "#d9f99d"
+   },
+   "material": {
+    "id": "dinoskael",
+    "name": "Dino-Skæl",
+    "color": "#a3e635",
+    "dark": "#365314",
+    "shape": "scale"
+   },
+   "enemies": [
+    {
+     "id": "rovdyr_oegle",
+     "name": "Rovdyr-Øgle",
+     "shape": "beast",
+     "color": "#65a30d",
+     "accent": "#fef08a"
+    },
+    {
+     "id": "kaempe_guldsmed",
+     "name": "Kæmpe-Guldsmed",
+     "shape": "insect",
+     "color": "#0891b2",
+     "accent": "#a5f3fc"
+    }
+   ],
+   "boss": {
+    "id": "tyranno_tal",
+    "name": "Tyranno-Ord",
+    "shape": "beast",
+    "color": "#3f6212",
+    "accent": "#fca5a5",
+    "focus": "tables",
+    "line": "RAAAAH! Grammatikken er ældre end dinosaurerne!"
+   }
+  },
+  {
+   "id": "robotfabrikken",
+   "num": 26,
+   "name": "Robotfabrikken",
+   "subtitle": "Tandhjul, dampventiler & blinkende lys",
+   "badge": "bg-zinc-500/30 text-zinc-200 border-zinc-300/50",
+   "seed": 26026,
+   "biome": "cave",
+   "palette": {
+    "floorA": "#52525b",
+    "floorB": "#484850",
+    "path": "#facc15",
+    "liquid": "#16a34a",
+    "wall": "#18181b",
+    "obsA": "#a1a1aa",
+    "obsB": "#ef4444",
+    "decor": "#38bdf8"
+   },
+   "material": {
+    "id": "guldtandhjul",
+    "name": "Guld-Tandhjul",
+    "color": "#facc15",
+    "dark": "#44403c",
+    "shape": "ingot"
+   },
+   "enemies": [
+    {
+     "id": "skrue_robot",
+     "name": "Skrue-Robot",
+     "shape": "golem",
+     "color": "#71717a",
+     "accent": "#fde047"
+    },
+    {
+     "id": "dron_fugl",
+     "name": "Dron-Fugl",
+     "shape": "bird",
+     "color": "#3b82f6",
+     "accent": "#e2e8f0"
+    }
+   ],
+   "boss": {
+    "id": "algoritme_x",
+    "name": "Robotten Algoritme-X",
+    "shape": "golem",
+    "color": "#334155",
+    "accent": "#22d3ee",
+    "focus": "mixed",
+    "line": "BEREGNER... BEREGNER... DIT SKJOLD ER ET FEJLSVAR!"
+   }
+  },
+  {
+   "id": "nordlyssletten",
+   "num": 27,
+   "name": "Nordlyssletten",
+   "subtitle": "Dansende lys over sne",
+   "badge": "bg-teal-600/30 text-teal-200 border-teal-400/50",
+   "seed": 27027,
+   "biome": "ice",
+   "palette": {
+    "floorA": "#e0f2fe",
+    "floorB": "#cdeaf9",
+    "path": "#5eead4",
+    "liquid": "#0f766e",
+    "wall": "#134e4a",
+    "obsA": "#34d399",
+    "obsB": "#a78bfa",
+    "decor": "#bbf7d0"
+   },
+   "material": {
+    "id": "nordlysglas",
+    "name": "Nordlys-Glas",
+    "color": "#34d399",
+    "dark": "#0f766e",
+    "shape": "shard"
+   },
+   "enemies": [
+    {
+     "id": "polar_raev",
+     "name": "Polar-Ræv",
+     "shape": "beast",
+     "color": "#f8fafc",
+     "accent": "#7dd3fc"
+    },
+    {
+     "id": "lys_aand",
+     "name": "Lys-Ånd",
+     "shape": "ghost",
+     "color": "#6ee7b7",
+     "accent": "#ecfdf5"
+    }
+   ],
+   "boss": {
+    "id": "nordlyshjort",
+    "name": "Nordlys-Hjorten Aurora",
+    "shape": "beast",
+    "color": "#0d9488",
+    "accent": "#c4b5fd",
+    "focus": "div_half_double",
+    "line": "Mit lys deler sig i to — og så i to igen!"
+   }
+  },
+  {
+   "id": "dybhavet",
+   "num": 28,
+   "name": "Dybhavet",
+   "subtitle": "Mørke dyb & lysende fisk",
+   "badge": "bg-blue-800/40 text-blue-200 border-blue-500/50",
+   "seed": 28028,
+   "biome": "water",
+   "palette": {
+    "floorA": "#0c4a6e",
+    "floorB": "#0a3f5f",
+    "path": "#0e7490",
+    "liquid": "#020617",
+    "wall": "#082f49",
+    "obsA": "#be123c",
+    "obsB": "#0891b2",
+    "decor": "#67e8f9"
+   },
+   "material": {
+    "id": "dybhavsperle",
+    "name": "Dybhavs-Perle",
+    "color": "#38bdf8",
+    "dark": "#082f49",
+    "shape": "pearl"
+   },
+   "enemies": [
+    {
+     "id": "lanterne_fisk",
+     "name": "Lanterne-Fisk",
+     "shape": "fish",
+     "color": "#1d4ed8",
+     "accent": "#fde047"
+    },
+    {
+     "id": "dybhavs_vandmand",
+     "name": "Dybhavs-Vandmand",
+     "shape": "blob",
+     "color": "#c026d3",
+     "accent": "#f5d0fe"
+    }
+   ],
+   "boss": {
+    "id": "havslange",
+    "name": "Havslangen Dybdal",
+    "shape": "serpent",
+    "color": "#0e7490",
+    "accent": "#a5f3fc",
+    "focus": "mult_div",
+    "line": "Ned i dybet går ordene i spiral — følg med!"
+   }
+  },
+  {
+   "id": "regnbuebroen",
+   "num": 29,
+   "name": "Regnbuebroen",
+   "subtitle": "Farver, skyer & himmelske broer",
+   "badge": "bg-fuchsia-600/30 text-fuchsia-200 border-fuchsia-400/50",
+   "seed": 29029,
+   "biome": "sky",
+   "palette": {
+    "floorA": "#fde68a",
+    "floorB": "#fcd9a0",
+    "path": "#f472b6",
+    "liquid": "#60a5fa",
+    "wall": "#a855f7",
+    "obsA": "#34d399",
+    "obsB": "#fb7185",
+    "decor": "#ffffff"
+   },
+   "material": {
+    "id": "regnbuefjer",
+    "name": "Regnbue-Fjer",
+    "color": "#fb7185",
+    "dark": "#7e22ce",
+    "shape": "feather"
+   },
+   "enemies": [
+    {
+     "id": "regnbue_sommerfugl",
+     "name": "Regnbue-Sommerfugl",
+     "shape": "insect",
+     "color": "#ec4899",
+     "accent": "#fef08a"
+    },
+    {
+     "id": "sky_pegasus",
+     "name": "Sky-Pegasus",
+     "shape": "bird",
+     "color": "#f8fafc",
+     "accent": "#a78bfa"
+    }
+   ],
+   "boss": {
+    "id": "prisme_feniks",
+    "name": "Prisme-Føniksen",
+    "shape": "bird",
+    "color": "#d946ef",
+    "accent": "#fde047",
+    "focus": "mixed",
+    "line": "Alle regnbuens farver bryder dit slag — bryd mit skjold!"
+   }
+  },
+  {
+   "id": "talrigets_tinde",
+   "num": 30,
+   "name": "Ord-Rigets Tinde",
+   "subtitle": "Verdens højeste punkt — hjertet af Ord-Riget",
+   "badge": "bg-yellow-500/30 text-yellow-100 border-yellow-300/60",
+   "seed": 30030,
+   "biome": "cosmos",
+   "palette": {
+    "floorA": "#1e1b4b",
+    "floorB": "#171442",
+    "path": "#facc15",
+    "liquid": "#4c1d95",
+    "wall": "#0f0a2e",
+    "obsA": "#7c3aed",
+    "obsB": "#facc15",
+    "decor": "#fef9c3"
+   },
+   "material": {
+    "id": "nulpunktstjerne",
+    "name": "Nulpunkts-Stjerne",
+    "color": "#fef08a",
+    "dark": "#581c87",
+    "shape": "star"
+   },
+   "enemies": [
+    {
+     "id": "tal_skygge",
+     "name": "Ord-Skygge",
+     "shape": "ghost",
+     "color": "#4c1d95",
+     "accent": "#fef08a"
+    },
+    {
+     "id": "tinde_golem",
+     "name": "Tinde-Golem",
+     "shape": "golem",
+     "color": "#312e81",
+     "accent": "#facc15"
+    }
+   ],
+   "boss": {
+    "id": "tal_titan",
+    "name": "Ord-Titanen Nulpunkt",
+    "shape": "golem",
+    "color": "#1e1b4b",
+    "accent": "#facc15",
+    "focus": "mixed",
+    "final": true,
+    "line": "JEG ER ALLE ORDS BEGYNDELSE! Knus mit skjold — igen og igen!"
+   }
+  }
+ ],
+ "it": {
+  "groenningen": {
+   "id": "groenningen",
+   "num": 1,
+   "name": "Grønningen",
+   "subtitle": "Landsby & begyndereng",
+   "isClassic": true,
+   "biome": "meadow",
+   "badgeColor": "bg-emerald-600/30 text-emerald-200 border-emerald-400/50",
+   "bossId": "boss_groenningen",
+   "bossName": "Goble-Kongen",
+   "bossFocus": "Lette ord & lyde",
+   "palette": {
+    "floorA": "#4ade80",
+    "floorB": "#45d478",
+    "path": "#d6b47e",
+    "liquid": "#38bdf8",
+    "wall": "#166534",
+    "obsA": "#15803d",
+    "obsB": "#22c55e",
+    "decor": "#fde047"
+   },
+   "enemies": [
+    "slime",
+    "goblin"
+   ],
+   "bossType": "goblin_king"
+  },
+  "talskoven": {
+   "id": "talskoven",
+   "num": 2,
+   "name": "Ordskoven",
+   "subtitle": "Dybe skove & stavetrolde",
+   "isClassic": true,
+   "biome": "forest",
+   "badgeColor": "bg-teal-600/30 text-teal-200 border-teal-400/50",
+   "bossId": "boss_talskoven",
+   "bossName": "Skovtrolden Krølle",
+   "bossFocus": "Ordklasser & grammatik",
+   "palette": {
+    "floorA": "#15803d",
+    "floorB": "#166534",
+    "path": "#a16207",
+    "liquid": "#0ea5e9",
+    "wall": "#064e3b",
+    "obsA": "#065f46",
+    "obsB": "#047857",
+    "decor": "#86efac"
+   },
+   "enemies": [
+    "wolf",
+    "troll"
+   ],
+   "bossType": "forest_troll"
+  },
+  "dragebjerget": {
+   "id": "dragebjerget",
+   "num": 3,
+   "name": "Dragebjerget",
+   "subtitle": "Klipper, lava & ilddrager",
+   "isClassic": true,
+   "biome": "volcano",
+   "badgeColor": "bg-rose-600/30 text-rose-200 border-rose-400/50",
+   "bossId": "boss_dragebjerget",
+   "bossName": "Dragen Stave-Rex",
+   "bossFocus": "Blandet mesterprøve",
+   "palette": {
+    "floorA": "#57534e",
+    "floorB": "#44403c",
+    "path": "#78716c",
+    "liquid": "#ea580c",
+    "wall": "#292524",
+    "obsA": "#3f3f46",
+    "obsB": "#dc2626",
+    "decor": "#fb923c"
+   },
+   "enemies": [
+    "imp",
+    "drake"
+   ],
+   "bossType": "dragon_rex"
+  },
+  "soloerkenen": {
+   "id": "soloerkenen",
+   "num": 4,
+   "name": "Solørkenen Vokal-Klit",
+   "subtitle": "Gyldent sand & oaser",
+   "isClassic": false,
+   "seed": 4041,
+   "biome": "desert",
+   "badgeColor": "bg-amber-600/30 text-amber-200 border-amber-400/50",
+   "bossId": "boss_soloerkenen",
+   "bossName": "Farao Flertal",
+   "bossFocus": "Bøjning af ord",
+   "palette": {
+    "floorA": "#f5d08a",
+    "floorB": "#edc272",
+    "path": "#d99b43",
+    "liquid": "#0ea5e9",
+    "wall": "#92400e",
+    "obsA": "#15803d",
+    "obsB": "#b45309",
+    "decor": "#fde68a"
+   },
+   "enemies": [
+    "scorpion",
+    "mummy"
+   ],
+   "bossType": "pharaoh_minus"
+  },
+  "frostfjeldene": {
+   "id": "frostfjeldene",
+   "num": 5,
+   "name": "Frostfjeldene",
+   "subtitle": "Sne, isblokke & frosne søer",
+   "isClassic": false,
+   "seed": 5052,
+   "biome": "frost",
+   "badgeColor": "bg-sky-600/30 text-sky-200 border-sky-400/50",
+   "bossId": "boss_frostfjeldene",
+   "bossName": "Isdronningen Krystal",
+   "bossFocus": "Stavning & gloser",
+   "palette": {
+    "floorA": "#e0f2fe",
+    "floorB": "#bae6fd",
+    "path": "#93c5fd",
+    "liquid": "#38bdf8",
+    "wall": "#0369a1",
+    "obsA": "#0ea5e9",
+    "obsB": "#1e3a8a",
+    "decor": "#ffffff"
+   },
+   "enemies": [
+    "ice_wolf",
+    "frost_yeti"
+   ],
+   "bossType": "ice_queen"
+  },
+  "broekmosen": {
+   "id": "broekmosen",
+   "num": 6,
+   "name": "Rim-Mosen",
+   "subtitle": "Mosejord, åkander & tåge",
+   "isClassic": false,
+   "seed": 6063,
+   "biome": "swamp",
+   "badgeColor": "bg-lime-700/30 text-lime-200 border-lime-400/50",
+   "bossId": "boss_broekmosen",
+   "bossName": "Sumpheksen Halvdel",
+   "bossFocus": "Sprogregler & sætninger",
+   "palette": {
+    "floorA": "#3f6212",
+    "floorB": "#365314",
+    "path": "#65a30d",
+    "liquid": "#4d7c0f",
+    "wall": "#1a2e05",
+    "obsA": "#14532d",
+    "obsB": "#84cc16",
+    "decor": "#bef264"
+   },
+   "enemies": [
+    "giant_toad",
+    "mud_golem"
+   ],
+   "bossType": "swamp_witch"
+  },
+  "tallagunen": {
+   "id": "tallagunen",
+   "num": 7,
+   "name": "Ord-Lagunen",
+   "subtitle": "Strand, koraller & turkis vand",
+   "isClassic": false,
+   "seed": 7074,
+   "biome": "lagoon",
+   "badgeColor": "bg-cyan-600/30 text-cyan-200 border-cyan-400/50",
+   "bossId": "boss_tallagunen",
+   "bossName": "Kaptajn Komma",
+   "bossFocus": "Ordklasser & bøjning",
+   "palette": {
+    "floorA": "#fde68a",
+    "floorB": "#fcd34d",
+    "path": "#c2813f",
+    "liquid": "#06b6d4",
+    "wall": "#0e7490",
+    "obsA": "#f43f5e",
+    "obsB": "#16a34a",
+    "decor": "#fb7185"
+   },
+   "enemies": [
+    "giant_crab",
+    "pirate_squid"
+   ],
+   "bossType": "captain_comma"
+  },
+  "krystalgrotterne": {
+   "id": "krystalgrotterne",
+   "num": 8,
+   "name": "Krystalgrotterne",
+   "subtitle": "Underjordiske huler & lyskrystaller",
+   "isClassic": false,
+   "seed": 8085,
+   "biome": "cave",
+   "badgeColor": "bg-purple-600/30 text-purple-200 border-purple-400/50",
+   "bossId": "boss_krystalgrotterne",
+   "bossName": "Krystal-Kolossen",
+   "bossFocus": "Grammatik & flertal",
+   "palette": {
+    "floorA": "#312e81",
+    "floorB": "#1e1b4b",
+    "path": "#4338ca",
+    "liquid": "#7e22ce",
+    "wall": "#0f172a",
+    "obsA": "#c084fc",
+    "obsB": "#38bdf8",
+    "decor": "#facc15"
+   },
+   "enemies": [
+    "cave_bat",
+    "stone_guard"
+   ],
+   "bossType": "crystal_colossus"
+  },
+  "skycitadellet": {
+   "id": "skycitadellet",
+   "num": 9,
+   "name": "Sky-Citadellet",
+   "subtitle": "Sky-platforme & gyldne broer",
+   "isClassic": false,
+   "seed": 9096,
+   "biome": "sky",
+   "badgeColor": "bg-indigo-500/30 text-indigo-100 border-indigo-300/50",
+   "bossId": "boss_skycitadellet",
+   "bossName": "Storm-Griffen",
+   "bossFocus": "Sætninger & svære ord",
+   "palette": {
+    "floorA": "#f1f5f9",
+    "floorB": "#e2e8f0",
+    "path": "#f59e0b",
+    "liquid": "#60a5fa",
+    "wall": "#3b82f6",
+    "obsA": "#cbd5e1",
+    "obsB": "#fde047",
+    "decor": "#38bdf8"
+   },
+   "enemies": [
+    "thunder_bird",
+    "sky_knight"
+   ],
+   "bossType": "storm_griffin"
+  },
+  "stjernefaestningen": {
+   "id": "stjernefaestningen",
+   "num": 10,
+   "name": "Stjerne-Fæstningen",
+   "subtitle": "Kosmisk slut-fæstning",
+   "isClassic": false,
+   "seed": 10107,
+   "biome": "cosmos",
+   "badgeColor": "bg-fuchsia-600/30 text-fuchsia-200 border-fuchsia-400/50",
+   "bossId": "boss_stjernefaestningen",
+   "bossName": "Kejser Uendelig",
+   "bossFocus": "Ultimativ mesterprøve (alle emner)",
+   "palette": {
+    "floorA": "#1e1b4b",
+    "floorB": "#17153b",
+    "path": "#6d28d9",
+    "liquid": "#09090b",
+    "wall": "#020617",
+    "obsA": "#f0abfc",
+    "obsB": "#facc15",
+    "decor": "#fde047"
+   },
+   "enemies": [
+    "star_ghost",
+    "galaxy_golem"
+   ],
+   "bossType": "emperor_infinity"
+  }
+ },
+ "ue": {
+  "fejl_spog": {
+   "name": "Fejl-Spøgelse",
+   "zone": "groenningen",
+   "hp": 40,
+   "atk": 8,
+   "xp": 20,
+   "gold": 15,
+   "color": "#a78bfa",
+   "accent": "#ede9fe",
+   "shape": "ghost",
+   "isGhost": true
+  },
+  "slime": {
+   "name": "Punktum-Slim",
+   "zone": "groenningen",
+   "hp": 36,
+   "atk": 8,
+   "xp": 20,
+   "gold": 16,
+   "color": "#22c55e",
+   "accent": "#bbf7d0"
+  },
+  "goblin": {
+   "name": "Komma-Nisse",
+   "zone": "groenningen",
+   "hp": 48,
+   "atk": 10,
+   "xp": 26,
+   "gold": 22,
+   "color": "#84cc16",
+   "accent": "#fde047"
+  },
+  "goblin_king": {
+   "name": "Goble-Kongen",
+   "zone": "groenningen",
+   "hp": 96,
+   "atk": 13,
+   "xp": 75,
+   "gold": 75,
+   "isBoss": true,
+   "focus": "plus_minus_easy",
+   "phase2Line": "Mine guldmønter tager du aldrig! Ord-skjold op!",
+   "color": "#65a30d",
+   "accent": "#facc15"
+  },
+  "wolf": {
+   "name": "Stave-Ulv",
+   "zone": "talskoven",
+   "hp": 64,
+   "atk": 14,
+   "xp": 38,
+   "gold": 32,
+   "color": "#64748b",
+   "accent": "#e2e8f0"
+  },
+  "troll": {
+   "name": "Skov-Golem",
+   "zone": "talskoven",
+   "hp": 82,
+   "atk": 17,
+   "xp": 48,
+   "gold": 40,
+   "color": "#0f766e",
+   "accent": "#5eead4"
+  },
+  "forest_troll": {
+   "name": "Skovtrolden Krølle",
+   "zone": "talskoven",
+   "hp": 165,
+   "atk": 21,
+   "xp": 120,
+   "gold": 115,
+   "isBoss": true,
+   "focus": "mult_div",
+   "phase2Line": "Lad os se om du kan dine gloser gennem mit skjold!",
+   "color": "#065f46",
+   "accent": "#34d399"
+  },
+  "imp": {
+   "name": "Ild-Regner",
+   "zone": "dragebjerget",
+   "hp": 102,
+   "atk": 21,
+   "xp": 62,
+   "gold": 52,
+   "color": "#ea580c",
+   "accent": "#fde047"
+  },
+  "drake": {
+   "name": "Lava-Øgle",
+   "zone": "dragebjerget",
+   "hp": 125,
+   "atk": 25,
+   "xp": 75,
+   "gold": 64,
+   "color": "#dc2626",
+   "accent": "#fb923c"
+  },
+  "dragon_rex": {
+   "name": "Dragen Stave-Rex",
+   "zone": "dragebjerget",
+   "hp": 245,
+   "atk": 30,
+   "xp": 190,
+   "gold": 175,
+   "isBoss": true,
+   "focus": "mixed",
+   "phase2Line": "BRØØØL! Nu mærker du Dragebjergets sande ordkraft!",
+   "color": "#b91c1c",
+   "accent": "#facc15"
+  },
+  "scorpion": {
+   "name": "Sand-Skorpion",
+   "zone": "soloerkenen",
+   "hp": 145,
+   "atk": 28,
+   "xp": 92,
+   "gold": 78,
+   "color": "#d97706",
+   "accent": "#fde68a"
+  },
+  "mummy": {
+   "name": "Mumie-Vogter",
+   "zone": "soloerkenen",
+   "hp": 170,
+   "atk": 32,
+   "xp": 108,
+   "gold": 90,
+   "color": "#a8a29e",
+   "accent": "#fef08a"
+  },
+  "pharaoh_minus": {
+   "name": "Farao Flertal",
+   "zone": "soloerkenen",
+   "hp": 340,
+   "atk": 38,
+   "xp": 260,
+   "gold": 230,
+   "isBoss": true,
+   "focus": "minus_missing",
+   "phase2Line": "Ørkenens sand sluger bogstaverne! Bryd mit Ord-skjold!",
+   "color": "#b45309",
+   "accent": "#38bdf8"
+  },
+  "ice_wolf": {
+   "name": "Is-Ulv",
+   "zone": "frostfjeldene",
+   "hp": 195,
+   "atk": 36,
+   "xp": 128,
+   "gold": 105,
+   "color": "#38bdf8",
+   "accent": "#f0f9ff"
+  },
+  "frost_yeti": {
+   "name": "Frost-Yeti",
+   "zone": "frostfjeldene",
+   "hp": 225,
+   "atk": 40,
+   "xp": 148,
+   "gold": 120,
+   "color": "#0284c7",
+   "accent": "#bae6fd"
+  },
+  "ice_queen": {
+   "name": "Isdronningen Krystal",
+   "zone": "frostfjeldene",
+   "hp": 450,
+   "atk": 46,
+   "xp": 340,
+   "gold": 290,
+   "isBoss": true,
+   "focus": "tables",
+   "phase2Line": "Mit is-skjold knuses kun af skarpe gloser!",
+   "color": "#0369a1",
+   "accent": "#e0f2fe"
+  },
+  "giant_toad": {
+   "name": "Kæmpe-Tudse",
+   "zone": "broekmosen",
+   "hp": 255,
+   "atk": 44,
+   "xp": 170,
+   "gold": 138,
+   "color": "#65a30d",
+   "accent": "#d9f99d"
+  },
+  "mud_golem": {
+   "name": "Mudder-Golem",
+   "zone": "broekmosen",
+   "hp": 290,
+   "atk": 49,
+   "xp": 195,
+   "gold": 155,
+   "color": "#57534e",
+   "accent": "#a3e635"
+  },
+  "swamp_witch": {
+   "name": "Sumpheksen Halvdel",
+   "zone": "broekmosen",
+   "hp": 580,
+   "atk": 55,
+   "xp": 430,
+   "gold": 360,
+   "isBoss": true,
+   "focus": "div_half_double",
+   "phase2Line": "Hihihi! Stav dig ud af mit sumpskjold!",
+   "color": "#3f6212",
+   "accent": "#c084fc"
+  },
+  "giant_crab": {
+   "name": "Kæmpe-Krabbe",
+   "zone": "tallagunen",
+   "hp": 325,
+   "atk": 53,
+   "xp": 220,
+   "gold": 175,
+   "color": "#ef4444",
+   "accent": "#fecaca"
+  },
+  "pirate_squid": {
+   "name": "Pirat-Blæksprutte",
+   "zone": "tallagunen",
+   "hp": 365,
+   "atk": 58,
+   "xp": 250,
+   "gold": 195,
+   "color": "#9333ea",
+   "accent": "#fde047"
+  },
+  "captain_comma": {
+   "name": "Kaptajn Komma",
+   "zone": "tallagunen",
+   "hp": 730,
+   "atk": 64,
+   "xp": 540,
+   "gold": 440,
+   "isBoss": true,
+   "focus": "seq_decimal",
+   "phase2Line": "Ohøj! Find mønsteret i bølgerne eller gå planken ud!",
+   "color": "#0e7490",
+   "accent": "#fbbf24"
+  },
+  "cave_bat": {
+   "name": "Hule-Flagermus",
+   "zone": "krystalgrotterne",
+   "hp": 405,
+   "atk": 62,
+   "xp": 280,
+   "gold": 220,
+   "color": "#7e22ce",
+   "accent": "#e9d5ff"
+  },
+  "stone_guard": {
+   "name": "Sten-Vogter",
+   "zone": "krystalgrotterne",
+   "hp": 455,
+   "atk": 68,
+   "xp": 315,
+   "gold": 245,
+   "color": "#475569",
+   "accent": "#c084fc"
+  },
+  "crystal_colossus": {
+   "name": "Krystal-Kolossen",
+   "zone": "krystalgrotterne",
+   "hp": 910,
+   "atk": 74,
+   "xp": 670,
+   "gold": 540,
+   "isBoss": true,
+   "focus": "order_ops",
+   "phase2Line": "Rækkefølgen er alt! Knus mit prisme-skjold!",
+   "color": "#6b21a8",
+   "accent": "#38bdf8"
+  },
+  "thunder_bird": {
+   "name": "Torden-Fugl",
+   "zone": "skycitadellet",
+   "hp": 495,
+   "atk": 72,
+   "xp": 350,
+   "gold": 270,
+   "color": "#eab308",
+   "accent": "#fef9c3"
+  },
+  "sky_knight": {
+   "name": "Sky-Ridder",
+   "zone": "skycitadellet",
+   "hp": 550,
+   "atk": 78,
+   "xp": 390,
+   "gold": 300,
+   "color": "#3b82f6",
+   "accent": "#ffffff"
+  },
+  "storm_griffin": {
+   "name": "Storm-Griffen",
+   "zone": "skycitadellet",
+   "hp": 1120,
+   "atk": 85,
+   "xp": 820,
+   "gold": 650,
+   "isBoss": true,
+   "focus": "equations",
+   "phase2Line": "Find det rigtige ord før stormen blæser dig væk!",
+   "color": "#1d4ed8",
+   "accent": "#fde047"
+  },
+  "star_ghost": {
+   "name": "Stjerne-Spøgelse",
+   "zone": "stjernefaestningen",
+   "hp": 600,
+   "atk": 84,
+   "xp": 430,
+   "gold": 330,
+   "color": "#a855f7",
+   "accent": "#f5d0fe"
+  },
+  "galaxy_golem": {
+   "name": "Galakse-Golem",
+   "zone": "stjernefaestningen",
+   "hp": 670,
+   "atk": 90,
+   "xp": 480,
+   "gold": 370,
+   "color": "#312e81",
+   "accent": "#f0abfc"
+  },
+  "emperor_infinity": {
+   "name": "Kejser Uendelig",
+   "zone": "stjernefaestningen",
+   "hp": 1480,
+   "atk": 98,
+   "xp": 1200,
+   "gold": 950,
+   "isBoss": true,
+   "finale": "emperor",
+   "shieldComboRequired": 3,
+   "focus": "mixed",
+   "phase2Line": "UENDELIGHEDENS SKJOLD! Svar rigtigt 3 gange i træk for at knuse det!",
+   "color": "#4c1d95",
+   "accent": "#facc15"
+  }
+ },
+ "Bo": {
+  "ridder": [
+   {
+    "id": "w0",
+    "name": "Pinde-Treforken",
+    "atk": 0,
+    "price": 0
+   },
+   {
+    "id": "w1",
+    "name": "Jern-Treforken",
+    "atk": 7,
+    "price": 65
+   },
+   {
+    "id": "w2",
+    "name": "Rune-Treforken",
+    "atk": 15,
+    "price": 150
+   },
+   {
+    "id": "w3",
+    "name": "Drage-Treforken",
+    "atk": 25,
+    "price": 280
+   },
+   {
+    "id": "w4",
+    "name": "Sol-Treforken",
+    "atk": 37,
+    "price": 430
+   },
+   {
+    "id": "w5",
+    "name": "Frost-Treforken",
+    "atk": 51,
+    "price": 620
+   },
+   {
+    "id": "w6",
+    "name": "Torden-Treforken",
+    "atk": 68,
+    "price": 860
+   },
+   {
+    "id": "w7",
+    "name": "Stjerne-Treforken",
+    "atk": 88,
+    "price": 1180
+   },
+   {
+    "id": "w8",
+    "reqZone": 12,
+    "name": "Regnbue-Treforken",
+    "atk": 112,
+    "price": 2400
+   },
+   {
+    "id": "w9",
+    "reqZone": 16,
+    "name": "Tids-Treforken",
+    "atk": 140,
+    "price": 3600
+   },
+   {
+    "id": "w10",
+    "reqZone": 21,
+    "name": "Titan-Treforken",
+    "atk": 172,
+    "price": 5200
+   },
+   {
+    "id": "w11",
+    "reqZone": 26,
+    "name": "Uendeligheds-Treforken",
+    "atk": 210,
+    "price": 7400
+   }
+  ],
+  "troldmand": [
+   {
+    "id": "w0",
+    "name": "Pindestav",
+    "atk": 0,
+    "price": 0
+   },
+   {
+    "id": "w1",
+    "name": "Ravstav",
+    "atk": 7,
+    "price": 65
+   },
+   {
+    "id": "w2",
+    "name": "Runestav",
+    "atk": 15,
+    "price": 150
+   },
+   {
+    "id": "w3",
+    "name": "Dragescepter",
+    "atk": 25,
+    "price": 280
+   },
+   {
+    "id": "w4",
+    "name": "Solstav",
+    "atk": 37,
+    "price": 430
+   },
+   {
+    "id": "w5",
+    "name": "Krystalstav",
+    "atk": 51,
+    "price": 620
+   },
+   {
+    "id": "w6",
+    "name": "Stormscepter",
+    "atk": 68,
+    "price": 860
+   },
+   {
+    "id": "w7",
+    "name": "Kosmos-Stav",
+    "atk": 88,
+    "price": 1180
+   },
+   {
+    "id": "w8",
+    "reqZone": 12,
+    "name": "Regnbue-Stav",
+    "atk": 112,
+    "price": 2400
+   },
+   {
+    "id": "w9",
+    "reqZone": 16,
+    "name": "Tids-Stav",
+    "atk": 140,
+    "price": 3600
+   },
+   {
+    "id": "w10",
+    "reqZone": 21,
+    "name": "Titan-Scepter",
+    "atk": 172,
+    "price": 5200
+   },
+   {
+    "id": "w11",
+    "reqZone": 26,
+    "name": "Uendeligheds-Stav",
+    "atk": 210,
+    "price": 7400
+   }
+  ],
+  "bueskytte": [
+   {
+    "id": "w0",
+    "name": "Hvalpekløer",
+    "atk": 0,
+    "price": 0
+   },
+   {
+    "id": "w1",
+    "name": "Jernkløer",
+    "atk": 7,
+    "price": 65
+   },
+   {
+    "id": "w2",
+    "name": "Runekløer",
+    "atk": 15,
+    "price": 150
+   },
+   {
+    "id": "w3",
+    "name": "Dragekløer",
+    "atk": 25,
+    "price": 280
+   },
+   {
+    "id": "w4",
+    "name": "Solkløer",
+    "atk": 37,
+    "price": 430
+   },
+   {
+    "id": "w5",
+    "name": "Iskløer",
+    "atk": 51,
+    "price": 620
+   },
+   {
+    "id": "w6",
+    "name": "Himmelkløer",
+    "atk": 68,
+    "price": 860
+   },
+   {
+    "id": "w7",
+    "name": "Stjernekløer",
+    "atk": 88,
+    "price": 1180
+   },
+   {
+    "id": "w8",
+    "reqZone": 12,
+    "name": "Regnbue-Kløer",
+    "atk": 112,
+    "price": 2400
+   },
+   {
+    "id": "w9",
+    "reqZone": 16,
+    "name": "Tids-Kløer",
+    "atk": 140,
+    "price": 3600
+   },
+   {
+    "id": "w10",
+    "reqZone": 21,
+    "name": "Titan-Kløer",
+    "atk": 172,
+    "price": 5200
+   },
+   {
+    "id": "w11",
+    "reqZone": 26,
+    "name": "Uendeligheds-Kløer",
+    "atk": 210,
+    "price": 7400
+   }
+  ]
+ },
+ "Yr": [
+  {
+   "id": "s0",
+   "name": "Lædervest",
+   "hp": 0,
+   "def": 1,
+   "price": 0
+  },
+  {
+   "id": "s1",
+   "name": "Ringbrynje",
+   "hp": 18,
+   "def": 4,
+   "price": 60
+  },
+  {
+   "id": "s2",
+   "name": "Troldeplade",
+   "hp": 40,
+   "def": 8,
+   "price": 145
+  },
+  {
+   "id": "s3",
+   "name": "Stjerneskjold",
+   "hp": 68,
+   "def": 13,
+   "price": 270
+  },
+  {
+   "id": "s4",
+   "name": "Ørken-Panser",
+   "hp": 100,
+   "def": 18,
+   "price": 420
+  },
+  {
+   "id": "s5",
+   "name": "Is-Rustning",
+   "hp": 138,
+   "def": 24,
+   "price": 610
+  },
+  {
+   "id": "s6",
+   "name": "Krystal-Værn",
+   "hp": 180,
+   "def": 31,
+   "price": 850
+  },
+  {
+   "id": "s7",
+   "name": "Kosmos-Rustning",
+   "hp": 235,
+   "def": 40,
+   "price": 1150
+  },
+  {
+   "id": "s8",
+   "reqZone": 13,
+   "name": "Nordlys-Panser",
+   "hp": 295,
+   "def": 50,
+   "price": 2200
+  },
+  {
+   "id": "s9",
+   "reqZone": 18,
+   "name": "Robot-Rustning",
+   "hp": 365,
+   "def": 62,
+   "price": 3300
+  },
+  {
+   "id": "s10",
+   "reqZone": 23,
+   "name": "Dybhavs-Skal",
+   "hp": 445,
+   "def": 76,
+   "price": 4800
+  },
+  {
+   "id": "s11",
+   "reqZone": 28,
+   "name": "Uendeligheds-Rustning",
+   "hp": 540,
+   "def": 92,
+   "price": 6800
+  }
+ ],
+ "Be": {
+  "groenne_jern": {
+   "id": "groenne_jern",
+   "zone": "groenningen",
+   "zoneNum": 1,
+   "name": "Grønne-Jern",
+   "color": "#4ade80",
+   "dark": "#15803d",
+   "shape": "ingot"
+  },
+  "runebark": {
+   "id": "runebark",
+   "zone": "talskoven",
+   "zoneNum": 2,
+   "name": "Runebark",
+   "color": "#2dd4bf",
+   "dark": "#115e59",
+   "shape": "bark"
+  },
+  "drageskael": {
+   "id": "drageskael",
+   "zone": "dragebjerget",
+   "zoneNum": 3,
+   "name": "Drageskæl",
+   "color": "#fb7185",
+   "dark": "#9f1239",
+   "shape": "scale"
+  },
+  "sol_rav": {
+   "id": "sol_rav",
+   "zone": "soloerkenen",
+   "zoneNum": 4,
+   "name": "Sol-Rav",
+   "color": "#fbbf24",
+   "dark": "#b45309",
+   "shape": "gem"
+  },
+  "evigheds_is": {
+   "id": "evigheds_is",
+   "zone": "frostfjeldene",
+   "zoneNum": 5,
+   "name": "Evigheds-Is",
+   "color": "#38bdf8",
+   "dark": "#0369a1",
+   "shape": "shard"
+  },
+  "sump_smaragd": {
+   "id": "sump_smaragd",
+   "zone": "broekmosen",
+   "zoneNum": 6,
+   "name": "Sump-Smaragd",
+   "color": "#a3e635",
+   "dark": "#3f6212",
+   "shape": "gem"
+  },
+  "koral_perle": {
+   "id": "koral_perle",
+   "zone": "tallagunen",
+   "zoneNum": 7,
+   "name": "Koral-Perle",
+   "color": "#fda4af",
+   "dark": "#be123c",
+   "shape": "pearl"
+  },
+  "prisme_krystal": {
+   "id": "prisme_krystal",
+   "zone": "krystalgrotterne",
+   "zoneNum": 8,
+   "name": "Prisme-Krystal",
+   "color": "#c084fc",
+   "dark": "#6b21a8",
+   "shape": "shard"
+  },
+  "torden_fjer": {
+   "id": "torden_fjer",
+   "zone": "skycitadellet",
+   "zoneNum": 9,
+   "name": "Torden-Fjer",
+   "color": "#fde047",
+   "dark": "#0284c7",
+   "shape": "feather"
+  },
+  "stjernestoev": {
+   "id": "stjernestoev",
+   "zone": "stjernefaestningen",
+   "zoneNum": 10,
+   "name": "Stjernestøv",
+   "color": "#f0abfc",
+   "dark": "#4338ca",
+   "shape": "star"
+  }
+ }
+}
